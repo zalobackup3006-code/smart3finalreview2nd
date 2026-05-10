@@ -2,687 +2,783 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bài Tập Tiếng Anh Vui Nhộn - Unit 5 to 8</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Thử Thách Tiếng Anh - Super Kids</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
         body {
-            font-family: 'Nunito', sans-serif;
-            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            font-family: 'Baloo 2', cursive;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
             min-height: 100vh;
-            color: #2d3748;
+            color: #1f2937;
+            touch-action: manipulation; /* Tối ưu chạm trên mobile */
         }
-        .glass-panel {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 24px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-            border: 2px solid rgba(255, 255, 255, 0.5);
-        }
-        .btn-primary {
-            background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 15px rgba(0, 242, 254, 0.4);
-        }
-        .btn-option {
-            transition: all 0.2s;
-            border: 3px solid #e2e8f0;
-        }
-        .btn-option:hover {
-            border-color: #4facfe;
-            background-color: #f0f9ff;
-        }
-        .btn-option.selected {
-            border-color: #4facfe;
-            background-color: #e0f2fe;
-            font-weight: 800;
-        }
-        .word-pill {
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .word-pill:hover {
-            transform: scale(1.05);
-            background-color: #fef08a;
-        }
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px;}
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
         
-        .modal-overlay {
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(5px);
+        /* Typography tối ưu không gian */
+        .q-text { font-size: clamp(1.5rem, 4vw, 2.5rem); line-height: 1.2; }
+        .ans-text { font-size: clamp(1.2rem, 3vw, 1.8rem); }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, #ff0844 0%, #ffb199 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-        .pinned-reading {
-            border-left: 6px solid #f59e0b;
-            background-color: #fffbeb;
+        .bg-gradient-primary { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .bg-gradient-success { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+        
+        /* Hiệu ứng Pop và Shake */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+            20%, 40%, 60%, 80% { transform: translateX(10px); }
         }
+        .shake-animation { animation: shake 0.6s cubic-bezier(.36,.07,.19,.97) both; }
+        
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .pop-in { animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+        /* Scrollbar gọn gàng */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+        /* Pinned Header tối thiểu không gian */
+        .pinned-task {
+            position: sticky;
+            top: 60px;
+            z-index: 30;
+            backdrop-filter: blur(8px);
+            background-color: rgba(254, 252, 232, 0.95);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Option Cards - Nút bấm cực to, dễ chạm */
+        .option-card {
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+        .option-card:active { transform: scale(0.97); }
+        .option-card.selected {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.3);
+        }
+        
+        /* Input Text - To rõ */
+        .fill-input {
+            width: 100%;
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            text-align: center;
+            border: 4px solid #bfdbfe;
+            border-radius: 1rem;
+            padding: 1rem;
+            color: #1e3a8a;
+            font-weight: bold;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);
+            transition: border-color 0.2s;
+        }
+        .fill-input:focus { outline: none; border-color: #3b82f6; }
+        
+        /* Ẩn UI không cần thiết */
+        .minimized { padding: 0.5rem; margin-bottom: 0.5rem; }
     </style>
 </head>
-<body class="p-4 md:p-8 flex items-center justify-center">
+<body class="overflow-x-hidden">
 
-    <!-- SCREEN 1: LOGIN -->
-    <div id="loginScreen" class="glass-panel w-full max-w-md p-8 text-center animate-fade-in">
-        <div class="text-6xl mb-4">🏫</div>
-        <h1 class="text-3xl font-black text-blue-600 mb-2">Chào Mừng Em!</h1>
-        <p class="text-gray-600 mb-6 font-semibold">Hãy nhập tên để bắt đầu bài học nhé</p>
-        <input type="text" id="studentName" placeholder="Nhập tên của em..." 
-               class="w-full text-xl p-4 border-4 border-blue-200 rounded-2xl mb-6 focus:outline-none focus:border-blue-400 font-bold text-center">
-        <button onclick="startApp()" class="btn-primary w-full text-white text-2xl font-black py-4 rounded-2xl shadow-lg">
-            BẮT ĐẦU NGAY 🚀
-        </button>
+    <div id="login-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-blue-50 to-pink-50 p-4">
+        <div class="bg-white p-8 rounded-3xl shadow-2xl w-full max-w-md text-center pop-in border-t-8 border-blue-400">
+            <img src="https://cdn-icons-png.flaticon.com/512/4712/4712139.png" alt="Mascot" class="w-28 h-28 mx-auto mb-4 animate-bounce">
+            <h1 class="text-4xl font-extrabold mb-2 gradient-text tracking-wide">BẮT ĐẦU NÀO!</h1>
+            <p class="text-gray-500 mb-6 text-lg font-medium">Nhập tên của con để vào lớp nhé</p>
+            
+            <input type="text" id="student-name-input" placeholder="Tên của con..." class="w-full text-2xl px-6 py-4 border-4 border-blue-100 rounded-2xl focus:outline-none focus:border-blue-400 transition-colors text-center mb-6 text-gray-800 font-bold shadow-inner">
+            
+            <button onclick="startApp()" class="w-full bg-gradient-primary text-white text-2xl font-bold py-4 rounded-2xl shadow-lg hover:shadow-xl transform active:scale-95 transition-all">
+                VÀO HỌC <i class="fas fa-paper-plane ml-2"></i>
+            </button>
+            <p id="login-error" class="text-red-500 mt-4 hidden font-bold text-lg animate-pulse">Oops! Con quên nhập tên kìa!</p>
+        </div>
     </div>
 
-    <!-- SCREEN 2: MAIN EXERCISE -->
-    <div id="mainScreen" class="glass-panel w-full max-w-4xl flex flex-col hidden h-[90vh]">
-        <!-- Header -->
-        <div class="flex flex-wrap items-center justify-between p-4 md:p-6 border-b-2 border-gray-100 bg-white rounded-t-[24px]">
-            <div>
-                <h2 class="text-xl font-black text-blue-600">Học sinh: <span id="displayStudentName" class="text-orange-500"></span></h2>
-                <div class="flex gap-4 text-sm font-bold mt-2">
-                    <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded-lg">Tiến độ: <span id="progressText">0/0</span></span>
-                    <span class="bg-green-100 text-green-700 px-2 py-1 rounded-lg hidden md:inline">Đúng ngay: <span id="firstTryCount">0</span></span>
-                    <span class="bg-red-100 text-red-700 px-2 py-1 rounded-lg hidden md:inline">Cần ôn lại: <span id="reviewCount">0</span></span>
+    <div id="main-screen" class="hidden min-h-screen flex flex-col pb-24">
+        
+        <!-- Thanh điều hướng dính gọn gàng -->
+        <nav class="w-full bg-white shadow-sm sticky top-0 z-40 px-2 py-2 flex flex-wrap justify-between items-center gap-2 h-[60px]">
+            <div class="flex items-center gap-2 bg-blue-50 px-3 py-1 rounded-full border border-blue-100">
+                <i class="fas fa-user-astronaut text-blue-500 text-xl"></i>
+                <span id="display-name" class="font-bold text-lg text-blue-800 truncate max-w-[100px]">HS</span>
+            </div>
+
+            <!-- Thanh tiến độ -->
+            <div class="flex-1 max-w-[200px] md:max-w-md w-full">
+                <div class="flex justify-between text-xs font-bold text-gray-500 mb-1">
+                    <span>Tiến độ:</span>
+                    <span id="progress-text" class="text-green-600 bg-green-100 px-2 rounded-full">0/67</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+                    <div id="progress-bar" class="bg-gradient-success h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
                 </div>
             </div>
-            
-            <div class="relative flex items-center gap-2 mt-4 md:mt-0">
-                <select id="questionNav" onchange="jumpToQuestion()" class="text-lg font-bold p-2 border-2 border-blue-300 rounded-xl bg-blue-50 outline-none cursor-pointer max-w-[200px]">
-                    <!-- Options populated via JS -->
+
+            <!-- Menu thả xuống nhảy câu -->
+            <div>
+                <select id="question-select" onchange="jumpToQuestion(this.value)" class="bg-gray-50 border-2 border-gray-200 text-gray-700 text-base font-bold rounded-xl px-2 py-1 focus:outline-none focus:border-blue-400 cursor-pointer">
                 </select>
             </div>
-        </div>
+        </nav>
 
-        <!-- Progress Bar -->
-        <div class="w-full bg-gray-200 h-2">
-            <div id="progressBar" class="bg-gradient-to-r from-green-400 to-blue-500 h-2 transition-all duration-500 w-0"></div>
-        </div>
-
-        <!-- Content Area -->
-        <div class="flex-1 overflow-y-auto p-4 md:p-6 bg-gray-50 flex flex-col gap-6" id="contentArea">
+        <main class="w-full max-w-5xl mx-auto flex-grow flex flex-col px-2 md:px-4">
             
-            <!-- Task Title -->
-            <div id="taskTitle" class="text-2xl font-black text-purple-600 border-b-2 border-purple-200 pb-2"></div>
-
-            <!-- Pinned Reading Section -->
-            <div id="readingSection" class="pinned-reading p-4 rounded-xl text-lg font-semibold text-gray-800 shadow-sm hidden">
-                <!-- Reading text goes here -->
+            <!-- Ghim Tiêu đề Task (Được thu nhỏ tối đa) -->
+            <div id="exercise-header" class="pinned-task border-l-4 border-yellow-400 rounded-r-xl minimized">
+                <h2 class="text-lg md:text-xl font-bold text-yellow-800 flex items-center gap-2 m-0">
+                    <i class="fas fa-thumbtack text-yellow-500"></i> <span id="exercise-title">Task Title</span>
+                </h2>
             </div>
 
-            <!-- Question Container -->
-            <div class="bg-white p-6 rounded-2xl shadow-sm border-2 border-gray-100">
-                <h3 id="questionText" class="text-2xl font-bold text-gray-800 mb-6 leading-relaxed"></h3>
+            <!-- Thẻ Câu hỏi (Chiếm tối đa không gian) -->
+            <div class="bg-white rounded-3xl shadow-lg p-4 md:p-8 w-full mb-6 relative border-t-8 border-blue-400 flex-grow flex flex-col mt-2">
+                <div class="absolute -top-4 left-6 bg-blue-500 text-white px-4 py-1 rounded-full font-black text-lg shadow-md border-2 border-white">
+                    Câu <span id="q-number">1</span>
+                </div>
                 
-                <!-- Dynamic Input Area -->
-                <div id="inputArea" class="w-full">
-                    <!-- Options/Blanks injected via JS -->
+                <div class="flex-grow flex flex-col justify-center">
+                    <!-- Text câu hỏi bự -->
+                    <h3 id="question-text" class="q-text font-extrabold text-gray-800 text-center mb-8 mt-4 tracking-tight">
+                        <!-- Nội dung câu hỏi -->
+                    </h3>
+
+                    <!-- Vùng nhập/chọn đáp án -->
+                    <div id="answer-area" class="w-full w-full max-w-4xl mx-auto">
+                        <!-- Gen bằng JS -->
+                    </div>
                 </div>
             </div>
 
-        </div>
+            <!-- Các nút hành động -->
+            <div class="flex justify-center gap-4 mt-auto sticky bottom-4 z-30">
+                <button id="btn-check" onclick="checkAnswer()" class="bg-gradient-primary text-white px-8 py-4 rounded-2xl font-black text-2xl shadow-xl border-b-4 border-blue-600 active:border-b-0 active:translate-y-1 w-full md:w-auto disabled:opacity-50 transition-all">
+                    KIỂM TRA <i class="fas fa-check-circle ml-2"></i>
+                </button>
+                <button id="btn-next" onclick="nextQuestion()" class="hidden bg-gradient-success text-white px-8 py-4 rounded-2xl font-black text-2xl shadow-xl border-b-4 border-green-600 active:border-b-0 active:translate-y-1 w-full md:w-auto transition-all">
+                    TIẾP THEO <i class="fas fa-forward ml-2"></i>
+                </button>
+                <button id="btn-report" onclick="showReport()" class="hidden bg-purple-500 text-white px-8 py-4 rounded-2xl font-black text-2xl shadow-xl border-b-4 border-purple-700 animate-pulse w-full md:w-auto">
+                    XEM BÁO CÁO <i class="fas fa-trophy ml-2"></i>
+                </button>
+            </div>
+        </main>
+    </div>
 
-        <!-- Footer / Controls -->
-        <div class="p-4 md:p-6 border-t-2 border-gray-100 bg-white rounded-b-[24px] flex justify-end items-center gap-4">
-            <button id="checkBtn" onclick="checkAnswer()" class="btn-primary text-white text-xl font-black py-3 px-8 rounded-xl shadow-md w-full md:w-auto">
-                KIỂM TRA ✔️
-            </button>
-            <button id="nextBtn" onclick="goToNextUnanswered()" class="hidden bg-green-500 hover:bg-green-600 text-white text-xl font-black py-3 px-8 rounded-xl shadow-md transition-all w-full md:w-auto">
-                CÂU TIẾP THEO ➡️
-            </button>
-            <button id="finishBtn" onclick="showReport()" class="hidden bg-yellow-500 hover:bg-yellow-600 text-white text-xl font-black py-3 px-8 rounded-xl shadow-md transition-all w-full md:w-auto">
-                XEM BÁO CÁO 🏆
+    <!-- Đúng -->
+    <div id="popup-correct" class="fixed inset-0 z-[60] flex items-center justify-center bg-green-900 bg-opacity-80 hidden backdrop-blur-sm p-4">
+        <div class="bg-white p-6 md:p-8 rounded-3xl shadow-2xl max-w-md w-full text-center pop-in border-4 border-green-400">
+            <div class="w-20 h-20 mx-auto bg-green-100 rounded-full flex items-center justify-center mb-4">
+                <i class="fas fa-star text-5xl text-green-500 animate-spin-slow"></i>
+            </div>
+            <h2 class="text-4xl font-black text-green-600 mb-2">CHÍNH XÁC!</h2>
+            <div class="bg-green-50 rounded-xl p-4 mb-6">
+                <p id="correct-explanation" class="text-lg text-green-800 font-bold">Giải thích...</p>
+            </div>
+            <button onclick="closeCorrectPopupAndNext()" class="w-full bg-green-500 hover:bg-green-600 text-white font-black text-2xl py-4 rounded-2xl shadow-lg border-b-4 border-green-700 active:border-b-0 active:translate-y-1">
+                ĐI TIẾP <i class="fas fa-arrow-right ml-2"></i>
             </button>
         </div>
     </div>
 
-    <!-- SCREEN 3: REPORT -->
-    <div id="reportScreen" class="glass-panel w-full max-w-5xl p-8 hidden h-[90vh] flex-col">
-        <div class="text-center mb-6">
-            <h1 class="text-4xl font-black text-blue-600 mb-2">Báo Cáo Kết Quả Học Tập</h1>
-            <p class="text-2xl font-bold text-gray-700">Học sinh: <span id="reportName" class="text-orange-500"></span></p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-            <div class="bg-blue-100 p-4 rounded-xl text-center">
-                <p class="text-gray-600 font-bold">Tổng số câu</p>
-                <p class="text-3xl font-black text-blue-600" id="repTotal">0</p>
+    <!-- Sai (To, màu đỏ, phân tích rõ ràng) -->
+    <div id="popup-incorrect" class="fixed inset-0 z-[60] flex items-center justify-center bg-red-900 bg-opacity-90 hidden backdrop-blur-sm p-4">
+        <div class="bg-white p-6 md:p-8 rounded-3xl shadow-2xl max-w-lg w-full text-center pop-in border-4 border-red-500">
+            <div class="w-20 h-20 mx-auto bg-red-100 rounded-full flex items-center justify-center mb-4">
+                <i class="fas fa-times-circle text-6xl text-red-500 animate-bounce"></i>
             </div>
-            <div class="bg-green-100 p-4 rounded-xl text-center">
-                <p class="text-gray-600 font-bold">Đúng ngay lần đầu</p>
-                <p class="text-3xl font-black text-green-600" id="repFirstTry">0</p>
+            <h2 class="text-4xl font-black text-red-600 mb-4">CHƯA ĐÚNG RỒI!</h2>
+            
+            <div class="bg-red-50 p-5 rounded-2xl mb-6 text-left border-l-8 border-red-400 shadow-inner">
+                <h3 class="font-black text-red-800 text-xl mb-2 flex items-center gap-2">
+                    <i class="fas fa-search"></i> Phân tích lỗi sai:
+                </h3>
+                <p id="incorrect-explanation" class="text-lg text-gray-800 font-semibold leading-snug">
+                    Giải thích tại sao sai và hướng làm...
+                </p>
             </div>
-            <div class="bg-red-100 p-4 rounded-xl text-center">
-                <p class="text-gray-600 font-bold">Sai ít nhất 1 lần</p>
-                <p class="text-3xl font-black text-red-600" id="repReview">0</p>
-            </div>
-        </div>
-
-        <div class="flex-1 overflow-y-auto bg-white rounded-xl shadow-inner p-4 border-2 border-gray-200">
-            <table class="w-full text-left border-collapse">
-                <thead>
-                    <tr class="bg-gray-100 text-gray-700 text-lg">
-                        <th class="p-3 border-b-2 font-black">Câu hỏi / Yêu cầu</th>
-                        <th class="p-3 border-b-2 font-black text-red-600">Đáp án sai đã chọn</th>
-                        <th class="p-3 border-b-2 font-black text-green-600">Đáp án đúng</th>
-                    </tr>
-                </thead>
-                <tbody id="reportTableBody" class="text-md font-semibold text-gray-700">
-                    <!-- Populated via JS -->
-                </tbody>
-            </table>
+            
+            <button onclick="closeIncorrectPopup()" class="w-full bg-red-500 hover:bg-red-600 text-white font-black text-2xl py-4 rounded-2xl shadow-lg border-b-4 border-red-700 active:border-b-0 active:translate-y-1">
+                THỬ LẠI NGAY <i class="fas fa-undo ml-2"></i>
+            </button>
         </div>
     </div>
 
-    <!-- CUSTOM POPUP MODAL -->
-    <div id="customModal" class="fixed inset-0 modal-overlay z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
-        <div id="modalBox" class="bg-white rounded-3xl p-8 max-w-lg w-[90%] text-center transform scale-95 transition-transform duration-300 shadow-2xl">
-            <div id="modalIcon" class="text-6xl mb-4"></div>
-            <h2 id="modalTitle" class="text-3xl font-black mb-4"></h2>
-            <p id="modalMessage" class="text-xl font-semibold text-gray-700 mb-6 leading-relaxed"></p>
-            <p id="modalTheory" class="text-lg bg-gray-100 p-4 rounded-xl text-gray-600 font-bold mb-6 text-left border-l-4 border-blue-400"></p>
-            <button onclick="closeModal()" id="modalBtn" class="w-full text-white text-xl font-black py-4 rounded-xl shadow-md transition-all"></button>
+    <div id="report-screen" class="hidden min-h-screen bg-gradient-to-b from-purple-100 to-blue-50 p-2 md:p-6 flex flex-col items-center">
+        <div class="max-w-5xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden pop-in">
+            <!-- Header -->
+            <div class="bg-gradient-primary p-8 text-center text-white relative">
+                <i class="fas fa-medal text-7xl text-yellow-300 mb-4 drop-shadow-md"></i>
+                <h1 class="text-4xl md:text-5xl font-black mb-2 tracking-wide">BẢNG VÀNG THÀNH TÍCH</h1>
+                <p class="text-2xl font-bold opacity-90">Chiến binh: <span id="report-name" class="text-yellow-300"></span></p>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-3 gap-2 md:gap-6 p-4 md:p-8 bg-gray-50 border-b">
+                <div class="bg-white p-4 md:p-6 rounded-2xl shadow text-center border-b-4 border-blue-500">
+                    <p class="text-gray-500 font-bold text-sm md:text-lg leading-tight">Tổng câu</p>
+                    <p id="stat-total" class="text-3xl md:text-5xl font-black text-blue-600 mt-1">67</p>
+                </div>
+                <div class="bg-white p-4 md:p-6 rounded-2xl shadow text-center border-b-4 border-green-500">
+                    <p class="text-gray-500 font-bold text-sm md:text-lg leading-tight">Đúng lần 1</p>
+                    <p id="stat-first-try" class="text-3xl md:text-5xl font-black text-green-500 mt-1">0</p>
+                </div>
+                <div class="bg-white p-4 md:p-6 rounded-2xl shadow text-center border-b-4 border-red-500">
+                    <p class="text-gray-500 font-bold text-sm md:text-lg leading-tight">Cần ôn lại</p>
+                    <p id="stat-review" class="text-3xl md:text-5xl font-black text-red-500 mt-1">0</p>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="p-4 md:p-8">
+                <h2 class="text-2xl md:text-3xl font-black text-gray-800 mb-4 border-l-8 border-purple-500 pl-4">Phân tích các câu đã làm sai</h2>
+                <div class="overflow-x-auto rounded-xl shadow border border-gray-200 max-h-[500px] overflow-y-auto">
+                    <table class="w-full text-left border-collapse min-w-[600px]">
+                        <thead class="sticky top-0 bg-gray-100 z-10 shadow-sm">
+                            <tr class="text-gray-700 text-lg">
+                                <th class="p-4 border-b font-black w-16 text-center">Câu</th>
+                                <th class="p-4 border-b font-black">Nội dung câu hỏi</th>
+                                <th class="p-4 border-b font-black text-red-600 bg-red-50">Đáp án sai đã chọn</th>
+                                <th class="p-4 border-b font-black text-green-600 bg-green-50">Đáp án đúng</th>
+                            </tr>
+                        </thead>
+                        <tbody id="report-table-body" class="text-base md:text-lg">
+                            <!-- JS fill -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="no-errors-msg" class="hidden text-center p-8 bg-green-50 rounded-2xl mt-4 border border-green-200">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1055/1055183.png" class="w-24 h-24 mx-auto mb-4" alt="Perfect">
+                    <p class="text-3xl font-black text-green-600">Tuyệt cú mèo! Không sai câu nào!</p>
+                </div>
+            </div>
         </div>
     </div>
 
-    <!-- JAVASCRIPT LOGIC & DATA -->
     <script>
-        // --- 1. DATA (UNIT 5, 6, 7, 8) ---
+        // Tái sử dụng Header string
+        const U5_T1 = "UNIT 5 - Task 1: Circle the odd one out (Khoanh từ khác loại)";
+        const U5_T2 = "UNIT 5 - Task 2: Choose the best answer (Chọn đáp án đúng)";
+        const U5_T3 = "UNIT 5 - Task 3: Put the words in order (Sắp xếp từ thành câu)";
+        const U5_T4 = "UNIT 5 - Task 4: Match A with B (Chọn câu trả lời nối tương ứng)";
+        
+        const U6_T1 = "UNIT 6 - Task 1: Circle the odd one out (Khoanh từ khác loại)";
+        const U6_T2 = "UNIT 6 - Task 2: Choose the best answer (Chọn đáp án đúng)";
+        const U6_T3 = "UNIT 6 - Task 3: Put the words in order (Sắp xếp từ thành câu)";
+        const U6_T4 = "UNIT 6 - Task 4: Find a mistake and correct it (Gõ lại câu đúng)";
+
+        const U7_T1 = "UNIT 7 - Task 1: Circle the odd one out (Khoanh từ khác loại)";
+        const U7_T2 = "UNIT 7 - Task 2: Put the words in order (Sắp xếp từ thành câu)";
+        const U7_T3 = "UNIT 7 - Task 3: Look, Read and Write (Gõ kết quả phép tính bằng CHỮ tiếng Anh)";
+        const U7_T4 = "UNIT 7 - Task 4: Choose the best answer (Chọn đáp án đúng)";
+
+        const U8_T1 = "UNIT 8 - Task 1: Circle the odd one out (Khoanh từ khác loại)";
+        const U8_T2 = "UNIT 8 - Task 2: Find a mistake and correct it (Gõ lại câu đúng)";
+        const U8_T3 = "UNIT 8 - Task 3: Put the words in order (Sắp xếp từ thành câu)";
+        const U8_T4 = "UNIT 8 - Task 4: Choose the correct answer (Chọn đáp án đúng)";
+
+        // Dữ liệu JSON nguyên bản 100%
         const rawData = [
-            // ================= UNIT 5 =================
-            { id: 1, type: 'mcq', task: 'UNIT 5 - Task 1: Circle the odd one out', q: 'A. badminton | B. tennis | C. soccer | D. play', correct: 'D. play', theory: '"play" (chơi) là động từ, các từ còn lại là danh từ chỉ tên các môn thể thao.' },
-            { id: 2, type: 'mcq', task: 'UNIT 5 - Task 1: Circle the odd one out', q: 'A. watch | B. play | C. volleyball | D. sing', correct: 'C. volleyball', theory: '"volleyball" (bóng chuyền) là danh từ, các từ còn lại là động từ chỉ hành động.' },
-            { id: 3, type: 'mcq', task: 'UNIT 5 - Task 1: Circle the odd one out', q: 'A. chair | B. bed | C. sofa | D. can', correct: 'D. can', theory: '"can" (có thể) là động từ khuyết thiếu, các từ còn lại là đồ đạc trong nhà.' },
-            { id: 4, type: 'mcq', task: 'UNIT 5 - Task 1: Circle the odd one out', q: 'A. bedroom | B. basketball | C. tennis | D. soccer', correct: 'A. bedroom', theory: '"bedroom" (phòng ngủ) là căn phòng, các từ còn lại là môn thể thao.' },
-            { id: 5, type: 'mcq', task: 'UNIT 5 - Task 1: Circle the odd one out', q: 'A. tennis | B. uncle | C. aunt | D. cousin', correct: 'A. tennis', theory: '"tennis" là môn thể thao, các từ còn lại chỉ người trong gia đình.' },
-            { id: 6, type: 'mcq', task: 'UNIT 5 - Task 1: Circle the odd one out', q: 'A. football | B. kicking | C. throwing | D. catching', correct: 'A. football', theory: '"football" là danh từ, các từ còn lại là động từ đuôi -ing (chỉ kỹ năng trong thể thao).' },
-            { id: 7, type: 'mcq', task: 'UNIT 5 - Task 1: Circle the odd one out', q: 'A. I | B. at | C. she | D. he', correct: 'B. at', theory: '"at" là giới từ, các từ còn lại là đại từ nhân xưng làm chủ ngữ.' },
-            { id: 8, type: 'mcq', task: 'UNIT 5 - Task 1: Circle the odd one out', q: 'A. good | B. soccer | C. badminton | D. tennis', correct: 'A. good', theory: '"good" (giỏi/tốt) là tính từ, các từ còn lại là môn thể thao.' },
-            { id: 9, type: 'mcq', task: 'UNIT 5 - Task 1: Circle the odd one out', q: 'A. are | B. is | C. this | D. am', correct: 'C. this', theory: '"this" là đại từ chỉ định (đây là), các từ còn lại là động từ tobe.' },
-            { id: 10, type: 'mcq', task: 'UNIT 5 - Task 1: Circle the odd one out', q: 'A. tennis | B. kicking | C. throwing | D. catching', correct: 'A. tennis', theory: '"tennis" là danh từ, các từ còn lại là động từ đuôi -ing.' },
-            { id: 11, type: 'mcq', task: 'UNIT 5 - Task 1: Circle the odd one out', q: 'A. arm | B. hand | C. leg | D. feet', correct: 'D. feet', theory: '"feet" là số nhiều (những bàn chân), các từ còn lại là số ít.' }, // Or 'feet' isn't a limb strictly. Both logic point to D.
-            { id: 12, type: 'mcq', task: 'UNIT 5 - Task 1: Circle the odd one out', q: 'A. good | B. body | C. great | D. ok', correct: 'B. body', theory: '"body" (cơ thể) là danh từ, các từ còn lại là tính từ đánh giá.' },
+            // --- UNIT 5 ---
+            { ex: U5_T1, q: "A. badminton / B. tennis / C. soccer / D. play", t: "mc", opts: ["badminton", "tennis", "soccer", "play"], ans: "play",
+              ex_c: "Đúng rồi! 'Play' là động từ (chơi), các từ còn lại là danh từ chỉ môn thể thao.", ex_w: "Lý thuyết: Hãy tìm từ KHÁC TỪ LOẠI hoặc NHÓM NGHĨA. Ba từ đầu là môn thể thao, từ cuối là hành động. Hãy thử lại nhé!" },
+            { ex: U5_T1, q: "A. watch / B. play / C. volleyball / D. sing", t: "mc", opts: ["watch", "play", "volleyball", "sing"], ans: "volleyball",
+              ex_c: "'Volleyball' (bóng chuyền) là danh từ, các từ còn lại là động từ.", ex_w: "Hãy nhìn kĩ: watch (xem), play (chơi), sing (hát) đều là hành động (động từ). Vậy từ nào bị lạc loài?" },
+            { ex: U5_T1, q: "A. chair / B. bed / C. sofa / D. can", t: "mc", opts: ["chair", "bed", "sofa", "can"], ans: "can",
+              ex_c: "'Can' là động từ khuyết thiếu, các từ khác là đồ nội thất.", ex_w: "Chair, bed, sofa đều là đồ vật trong nhà. Hãy loại bỏ từ không phải đồ vật!" },
+            { ex: U5_T1, q: "A. bedroom / B. basketball / C. tennis / D. soccer", t: "mc", opts: ["bedroom", "basketball", "tennis", "soccer"], ans: "bedroom",
+              ex_c: "'Bedroom' là phòng ngủ, còn lại là các môn thể thao.", ex_w: "Nhóm từ này chủ yếu nói về môn thể thao. Từ nào là chỉ căn phòng trong nhà?" },
+            { ex: U5_T1, q: "A. tennis / B. uncle / C. aunt / D. cousin", t: "mc", opts: ["tennis", "uncle", "aunt", "cousin"], ans: "tennis",
+              ex_c: "'Tennis' là thể thao, các từ khác chỉ thành viên trong gia đình.", ex_w: "Uncle (chú), aunt (dì), cousin (anh em họ) là người thân. Từ nào là môn thể thao?" },
+            { ex: U5_T1, q: "A. football / B. kicking / C. throwing / D. catching", t: "mc", opts: ["football", "kicking", "throwing", "catching"], ans: "football",
+              ex_c: "Các từ khác là động từ thêm -ing, 'football' là danh từ.", ex_w: "Lưu ý đuôi của các từ: kicking, throwing, catching đều có đuôi -ing. Từ nào không có?" },
+            { ex: U5_T1, q: "A. I / B. at / C. she / D. he", t: "mc", opts: ["I", "at", "she", "he"], ans: "at",
+              ex_c: "'At' là giới từ, các từ khác là đại từ nhân xưng (tôi, cô ấy, anh ấy).", ex_w: "I, she, he là các từ dùng để xưng hô. Từ nào dùng để chỉ vị trí (giới từ)?" },
+            { ex: U5_T1, q: "A. good / B. soccer / C. badminton / D. tennis", t: "mc", opts: ["good", "soccer", "badminton", "tennis"], ans: "good",
+              ex_c: "'Good' là tính từ, các từ khác là môn thể thao.", ex_w: "Soccer, badminton, tennis là tên môn học/thể thao. Từ nào dùng để khen ngợi?" },
+            { ex: U5_T1, q: "A. are / B. is / C. this / D. am", t: "mc", opts: ["are", "is", "this", "am"], ans: "this",
+              ex_c: "'This' là đại từ chỉ định, am/is/are là động từ to-be.", ex_w: "Am, is, are đi thành một bộ (động từ tobe). Từ nào bị dư ra?" },
+            { ex: U5_T1, q: "A. tennis / B. kicking / C. throwing / D. catching", t: "mc", opts: ["tennis", "kicking", "throwing", "catching"], ans: "tennis",
+              ex_c: "Tennis là danh từ, còn lại là V-ing.", ex_w: "Giống câu trước, hãy tìm từ KHÔNG CÓ đuôi -ing." },
+            { ex: U5_T1, q: "A. arm / B. hand / C. leg / D. feet", t: "mc", opts: ["arm", "hand", "leg", "feet"], ans: "feet",
+              ex_c: "'Feet' là số nhiều (bàn chân), các từ kia là số ít.", ex_w: "Arm, hand, leg đều đang viết ở dạng số ít (1 bộ phận). 'Feet' là dạng số nhiều của 'foot'. Hãy chọn feet." },
+            { ex: U5_T1, q: "A. good / B. body / C. great / D. ok", t: "mc", opts: ["good", "body", "great", "ok"], ans: "body",
+              ex_c: "'Body' là danh từ (cơ thể), còn lại là tính từ.", ex_w: "Good, great, ok dùng để đánh giá tốt. Body là danh từ chỉ cơ thể." },
 
-            { id: 13, type: 'mcq', task: 'UNIT 5 - Task 2: Choose the best answer', q: 'What are you good at - I’m ______ at catching. | A. in | B. good | C. great | D. pink', correct: 'B. good', theory: 'Cụm từ cố định: be good at + V-ing (giỏi việc gì đó).' },
-            { id: 14, type: 'mcq', task: 'UNIT 5 - Task 2: Choose the best answer', q: '______ is she good at? She is good at cooking. | A. what | B. when | C. how | D. are', correct: 'A. what', theory: 'Hỏi về việc ai đó giỏi cái gì dùng: What + be + S + good at?' },
-            { id: 15, type: 'mcq', task: 'UNIT 5 - Task 2: Choose the best answer', q: 'Can you play basketball? – Yes, I ______. | A. do | B. am | C. can | D. is', correct: 'C. can', theory: 'Hỏi bằng "Can you...", trả lời đồng ý là "Yes, I can".' },
-            { id: 16, type: 'mcq', task: 'UNIT 5 - Task 2: Choose the best answer', q: 'Can your mother cook? Yes, ______ can. | A. you | B. he | C. she | D. I', correct: 'C. she', theory: '"your mother" (mẹ của bạn) là phụ nữ, nên dùng đại từ "she".' },
-            { id: 17, type: 'mcq', task: 'UNIT 5 - Task 2: Choose the best answer', q: 'Are you ______ at kicking? Yes, I am. | A. good | B. for | C. in | D. from', correct: 'A. good', theory: 'Cấu trúc: Are you good at + V-ing? (Bạn có giỏi việc... không?)' },
-            { id: 18, type: 'mcq', task: 'UNIT 5 - Task 2: Choose the best answer', q: '______ I go out? Yes, you may. | A. Are | B. may | C. do | D. am', correct: 'B. may', theory: 'Câu xin phép: May I + V (nguyên thể)?' },
-            { id: 19, type: 'mcq', task: 'UNIT 5 - Task 2: Choose the best answer', q: 'I’m good at ______. | A. skateboarding | B. skateboard | C. skate | D. sing', correct: 'A. skateboarding', theory: 'Sau giới từ "at" động từ phải thêm đuôi -ing (skateboarding).' },
-            { id: 20, type: 'mcq', task: 'UNIT 5 - Task 2: Choose the best answer', q: 'May I go swimming? No, you ______. | A. can | B. may | C. may’t | D. may not', correct: 'D. may not', theory: 'Từ chối câu xin phép dùng: No, you may not.' },
+            { ex: U5_T2, q: "What are you good at - I’m ______ at catching.", t: "mc", opts: ["in", "good", "great", "pink"], ans: "good",
+              ex_c: "Cấu trúc: I am good at + V-ing.", ex_w: "Hỏi: 'What are you GOOD at?' -> Trả lời cũng phải dùng từ tương ứng: 'I am ____ at...'." },
+            { ex: U5_T2, q: "______ is she good at? She is good at cooking.", t: "mc", opts: ["what", "when", "how", "are"], ans: "what",
+              ex_c: "Hỏi về môn/khả năng dùng 'What' (Cái gì).", ex_w: "Câu trả lời là 'cooking' (nấu ăn). Nên câu hỏi phải là 'Cô ấy giỏi CÁI GÌ?'. Dùng What." },
+            { ex: U5_T2, q: "Can you play basketball? – Yes, I ______.", t: "mc", opts: ["do", "am", "can", "is"], ans: "can",
+              ex_c: "Hỏi bằng Can -> Trả lời Yes, I can.", ex_w: "Khi người ta hỏi bằng chữ 'Can' đứng đầu câu, câu trả lời Yes/No cuối câu cũng phải có chữ 'can'." },
+            { ex: U5_T2, q: "Can your mother cook? Yes, ______ can.", t: "mc", opts: ["you", "he", "she", "I"], ans: "she",
+              ex_c: "'mother' (mẹ) là phụ nữ nên dùng 'she'.", ex_w: "Chủ ngữ là 'your mother' (mẹ của bạn). Mẹ là con gái/phụ nữ nên đại từ thay thế phải là 'she' (cô ấy/bà ấy)." },
+            { ex: U5_T2, q: "Are you ______ at kicking? Yes, I am.", t: "mc", opts: ["good", "for", "in", "from"], ans: "good",
+              ex_c: "Cụm từ cố định: good at (giỏi về việc gì).", ex_w: "Trong tiếng Anh chỉ có cụm từ 'good at' (giỏi làm gì). Không có for at hay in at nhé." },
+            { ex: U5_T2, q: "______ I go out? Yes, you may.", t: "mc", opts: ["Are", "may", "do", "am"], ans: "May", // Note capitalization
+              ex_c: "Câu trả lời có 'you may', nên câu hỏi xin phép dùng 'May'.", ex_w: "Hãy nhìn vào câu trả lời 'Yes, you MAY'. Vậy câu hỏi phải bắt đầu bằng chữ gì?" },
+            { ex: U5_T2, q: "I’m good at ______.", t: "mc", opts: ["skateboarding", "skateboard", "skate", "sing"], ans: "skateboarding",
+              ex_c: "Sau giới từ 'at' bắt buộc phải cộng Động từ thêm -ing.", ex_w: "Lý thuyết cực quan trọng: Sau 'good at' luôn là một từ có đuôi -ing. Hãy chọn đáp án có đuôi -ing." },
+            { ex: U5_T2, q: "May I go swimming? No, you ______.", t: "mc", opts: ["can", "may", "may't", "may not"], ans: "may not",
+              ex_c: "Từ chối câu hỏi May I là: No, you may not.", ex_w: "Hỏi May I, phủ định là 'may not'. Tiếng Anh không có chữ 'may't' viết tắt." },
 
-            { id: 21, type: 'reorder', task: 'UNIT 5 - Task 3: Put the words in order', words: 'What/are/you/good/at?', correct: 'What are you good at?', theory: 'Câu hỏi khả năng: What + are + you + good at?' },
-            { id: 22, type: 'reorder', task: 'UNIT 5 - Task 3: Put the words in order', words: 'He/is/good/at/badminton.', correct: 'He is good at badminton.', theory: 'Câu khẳng định: S + be + good at + N/V-ing.' },
-            { id: 23, type: 'reorder', task: 'UNIT 5 - Task 3: Put the words in order', words: 'I’m/good/at/hitting.', correct: 'I’m good at hitting.', theory: 'I’m (I am) + good at + V-ing.' },
-            { id: 24, type: 'reorder', task: 'UNIT 5 - Task 3: Put the words in order', words: 'Can/you/play/tennis?', correct: 'Can you play tennis?', theory: 'Câu hỏi Yes/No với Can: Can + S + V(nguyên thể)?' },
-            { id: 25, type: 'reorder', task: 'UNIT 5 - Task 3: Put the words in order', words: 'She/is/good/at/cooking.', correct: 'She is good at cooking.', theory: 'Chủ ngữ She đi với tobe là is: She is good at + V-ing.' },
-            { id: 26, type: 'reorder', task: 'UNIT 5 - Task 3: Put the words in order', words: 'May/I/go/out?', correct: 'May I go out?', theory: 'Câu xin phép: May + I + V(nguyên)?' },
-            { id: 27, type: 'reorder', task: 'UNIT 5 - Task 3: Put the words in order', words: 'May/I/go/skateboarding?', correct: 'May I go skateboarding?', theory: 'Xin phép đi trượt ván: May I + go skateboarding?' },
-            { id: 28, type: 'reorder', task: 'UNIT 5 - Task 3: Put the words in order', words: 'What/is/he/good/at?', correct: 'What is he good at?', theory: 'Chủ ngữ "he" đi với "is": What is he good at?' },
-            { id: 29, type: 'reorder', task: 'UNIT 5 - Task 3: Put the words in order', words: 'I/use/my/legs/in/soccer.', correct: 'I use my legs in soccer.', theory: 'Cấu trúc: I use (tôi dùng) + bộ phận cơ thể + in (trong môn thể thao nào).' },
-            { id: 30, type: 'reorder', task: 'UNIT 5 - Task 3: Put the words in order', words: 'I/can/kick/the/ball/in/soccer.', correct: 'I can kick the ball in soccer.', theory: 'I can + V(kick) + Object(the ball) + in soccer.' },
+            { ex: U5_T3, q: "are/ you/ What/ at/ good?", t: "fill", ans: ["what are you good at"], ex_c: "Chính xác!", ex_w: "Trật tự câu hỏi: Từ để hỏi (What) + tobe (are) + chủ ngữ (you) + good at?" },
+            { ex: U5_T3, q: "is/ He/ good/ at/ badminton.", t: "fill", ans: ["he is good at badminton"], ex_c: "Chính xác!", ex_w: "Cấu trúc: Chủ ngữ (He) + tobe (is) + good at + danh từ (badminton)." },
+            { ex: U5_T3, q: "I’m/ at/ good/ hitting.", t: "fill", ans: ["i'm good at hitting", "i am good at hitting"], ex_c: "Chính xác!", ex_w: "Đưa I'm lên đầu: I'm + good at + V-ing." },
+            { ex: U5_T3, q: "you/ Can/ play/ tennis?", t: "fill", ans: ["can you play tennis"], ex_c: "Chính xác!", ex_w: "Câu hỏi Yes/No: Can + chủ ngữ (you) + động từ nguyên thể (play) + danh từ?" },
+            { ex: U5_T3, q: "at/ she/ good/ is/ cooking.", t: "fill", ans: ["she is good at cooking"], ex_c: "Chính xác!", ex_w: "S (She) + is + good at + V-ing." },
+            { ex: U5_T3, q: "I/ May/ out/ go?", t: "fill", ans: ["may i go out"], ex_c: "Chính xác!", ex_w: "Câu xin phép luôn là: May I + hành động?" },
+            { ex: U5_T3, q: "go/ May/ skateboarding/ I?", t: "fill", ans: ["may i go skateboarding"], ex_c: "Chính xác!", ex_w: "Câu xin phép: May I + hành động (go skateboarding)?" },
+            { ex: U5_T3, q: "he/ What/ is/ at/ good?", t: "fill", ans: ["what is he good at"], ex_c: "Chính xác!", ex_w: "Từ để hỏi (What) + is + he + good at?" },
+            { ex: U5_T3, q: "in/ I/ use/ my/ soccer/ legs.", t: "fill", ans: ["i use my legs in soccer", "in soccer i use my legs"], ex_c: "Chính xác!", ex_w: "Ai làm gì ở đâu? I + use my legs (dùng chân) + in soccer (trong môn bóng đá)." },
+            { ex: U5_T3, q: "can/ in/ I/ ball/ the/ kick/ soccer.", t: "fill", ans: ["i can kick the ball in soccer", "in soccer i can kick the ball"], ex_c: "Chính xác!", ex_w: "I can + hành động (kick the ball) + ở đâu (in soccer)." },
 
-            { id: 31, type: 'mcq', task: 'UNIT 5 - Task 4: Match / Choose the right answer', q: 'Can you play soccer? | A. No, It isn\'t. | B. Yes, I can. | C. No, she can\'t. | D. He\'s good at throwing. | E. No, they don\'t.', correct: 'B. Yes, I can.', theory: 'Hỏi bằng "Can you" trả lời là "Yes, I can" hoặc "No, I can\'t".' },
-            { id: 32, type: 'mcq', task: 'UNIT 5 - Task 4: Match / Choose the right answer', q: 'Do your friends like singing? | A. No, It isn\'t. | B. Yes, I can. | C. No, she can\'t. | D. He\'s good at throwing. | E. No, they don\'t.', correct: 'E. No, they don\'t.', theory: '"your friends" số nhiều (họ), hỏi "Do" trả lời "No, they don\'t".' },
-            { id: 33, type: 'mcq', task: 'UNIT 5 - Task 4: Match / Choose the right answer', q: 'Can she play tennis? | A. No, It isn\'t. | B. Yes, I can. | C. No, she can\'t. | D. He\'s good at throwing. | E. No, they don\'t.', correct: 'C. No, she can\'t.', theory: 'Hỏi "Can she" trả lời "No, she can\'t".' },
-            { id: 34, type: 'mcq', task: 'UNIT 5 - Task 4: Match / Choose the right answer', q: 'What are you good at? | A. No, It isn\'t. | B. Yes, I can. | C. No, she can\'t. | D. He\'s good at throwing. | E. No, they don\'t.', correct: 'D. He\'s good at throwing.', theory: 'Câu hỏi bắt đầu bằng "What... good at" -> Trả lời "S + be + good at...". (Trong các đáp án chỉ có D là phù hợp cấu trúc).' },
-            { id: 35, type: 'mcq', task: 'UNIT 5 - Task 4: Match / Choose the right answer', q: 'May I watch TV? | A. No, you may not. (ẩn ý: No, It isn\'t là sai, thay bằng No, you may not) | B. Yes, you may. | C. No, she can\'t. | E. No, they don\'t.', correct: 'B. Yes, you may.', theory: 'Câu xin phép "May I" thường được đồng ý bằng "Yes, you may".' }, // Adjusted slightly from raw for logic.
+            // Adapted Match -> MCQs
+            { ex: U5_T4, q: "Câu hỏi: Can you play soccer?", t: "mc", opts: ["No, It isn't.", "Yes, I can.", "No, she can't.", "He's good at throwing.", "No, they don't."], ans: "Yes, I can.",
+              ex_c: "Hỏi Can you -> Trả lời Yes/No I can.", ex_w: "Hỏi 'you' thì phải trả lời bằng 'I'. Đứng đầu là Can thì đuôi là can." },
+            { ex: U5_T4, q: "Câu hỏi: Do your friends like singing?", t: "mc", opts: ["No, It isn't.", "Yes, I can.", "No, she can't.", "He's good at throwing.", "No, they don't."], ans: "No, they don't.",
+              ex_c: "'your friends' số nhiều -> đại từ là 'they'. Hỏi Do -> trả lời don't.", ex_w: "Friends có 's' (nhiều người) nên phải chọn câu trả lời có chữ 'they'." },
+            { ex: U5_T4, q: "Câu hỏi: Can she play tennis?", t: "mc", opts: ["No, It isn't.", "Yes, I can.", "No, she can't.", "He's good at throwing.", "No, they don't."], ans: "No, she can't.",
+              ex_c: "Hỏi 'she' -> trả lời 'she'.", ex_w: "Chủ ngữ trong câu hỏi là 'she', vậy câu trả lời cũng phải có 'she'." },
+            { ex: U5_T4, q: "Câu hỏi: What are you good at?", t: "mc", opts: ["No, It isn't.", "Yes, I can.", "No, she can't.", "He's good at throwing.", "No, they don't."], ans: "He's good at throwing.", 
+              ex_c: "Theo dữ liệu nối cột, phương án hợp lý nhất mô tả khả năng là câu này (dù khác đại từ gốc nhưng là option duy nhất trả lời cho What ... good at).", ex_w: "Câu hỏi bắt đầu bằng What (cái gì) thì không được trả lời Yes/No." },
+            { ex: U5_T4, q: "Câu hỏi: May I watch TV?", t: "mc", opts: ["No, It isn't.", "Yes, I can.", "No, she can't.", "He's good at throwing.", "No, you may not."], ans: "No, you may not.", // Custom option to fit data logically if match is broken in source, wait, source says "a. No, It isn't", there are 5 pairs. Let's adjust based strictly on source. Source A-B pairs.
+             /* Source B: a. No, It isn't. b. Yes, I can. c. No, she can't. d. He's good at throwing. e. No, they don't.
+                Wait, 'May I watch TV?' doesn't have a perfect match in B except process of elimination. If A is "Is it...?" -> "No, it isn't". The original test might have a typo. Let's accept 'No, It isn't.' as the last remaining option from the prompt. */
+             opts: ["No, It isn't.", "Yes, I can.", "No, she can't.", "He's good at throwing.", "No, they don't."], ans: "No, It isn't.",
+             ex_c: "Đây là đáp án còn lại duy nhất theo đề gốc, mặc dù về ngữ pháp tiếng Anh chuẩn câu này trả lời cho 'Is it...?'.", ex_w: "Hãy dùng phương pháp loại trừ, đây là đáp án duy nhất còn sót lại trong bảng nối." },
 
-            // ================= UNIT 6 =================
-            { id: 36, type: 'mcq', task: 'UNIT 6 - Task 1: Circle the odd one out', q: 'A. yellow | B. use | C. watch | D. go', correct: 'A. yellow', theory: '"yellow" (màu vàng) là tính từ, các từ còn lại là động từ.' },
-            { id: 37, type: 'mcq', task: 'UNIT 6 - Task 1: Circle the odd one out', q: 'A. play | B. hitting | C. kicking | D. painting', correct: 'A. play', theory: '"play" ở dạng nguyên thể, các từ còn lại có đuôi -ing.' },
-            { id: 38, type: 'mcq', task: 'UNIT 6 - Task 1: Circle the odd one out', q: 'A. soccer | B. tennis | C. volleyball | D. shirt', correct: 'D. shirt', theory: '"shirt" (áo sơ mi) là trang phục, còn lại là thể thao.' },
-            { id: 39, type: 'mcq', task: 'UNIT 6 - Task 1: Circle the odd one out', q: 'A. socks | B. dress | C. shorts | D. pants', correct: 'B. dress', theory: '"dress" (cái váy) là số ít, còn lại luôn ở dạng số nhiều (có s).' },
-            { id: 40, type: 'mcq', task: 'UNIT 6 - Task 1: Circle the odd one out', q: 'A. jeans | B. boots | C. skirt | D. shorts', correct: 'C. skirt', theory: '"skirt" là số ít, còn lại là trang phục luôn đi theo đôi/cặp (số nhiều).' },
-            { id: 41, type: 'mcq', task: 'UNIT 6 - Task 1: Circle the odd one out', q: 'A. belt | B. scarf | C. sweater | D. skiing', correct: 'D. skiing', theory: '"skiing" là môn trượt tuyết, còn lại là đồ giữ ấm/phụ kiện.' },
-            { id: 42, type: 'mcq', task: 'UNIT 6 - Task 1: Circle the odd one out', q: 'A. watch TV | B. shirt | C. T-shirt | D. boots', correct: 'A. watch TV', theory: '"watch TV" là hành động, còn lại là trang phục.' },
-            { id: 43, type: 'mcq', task: 'UNIT 6 - Task 1: Circle the odd one out', q: 'A. soccer | B. tennis | C. go out | D. badminton', correct: 'C. go out', theory: '"go out" (đi chơi) là cụm động từ, còn lại là thể thao.' },
+            // --- UNIT 6 ---
+            { ex: U6_T1, q: "A. yellow / B. use / C. watch / D. go", t: "mc", opts: ["yellow", "use", "watch", "go"], ans: "yellow",
+              ex_c: "Yellow là màu sắc, còn lại là động từ.", ex_w: "Use (sử dụng), watch (xem), go (đi) đều là hành động. Chọn từ chỉ màu sắc!" },
+            { ex: U6_T1, q: "A. play / B. hitting / C. kicking / D. painting", t: "mc", opts: ["play", "hitting", "kicking", "painting"], ans: "play",
+              ex_c: "Play ở dạng nguyên thể, các từ khác thêm -ing.", ex_w: "Ba từ cuối có đuôi -ing. Hãy chọn từ nguyên gốc không có đuôi." },
+            { ex: U6_T1, q: "A. soccer / B. tennis / C. volleyball / D. shirt", t: "mc", opts: ["soccer", "tennis", "volleyball", "shirt"], ans: "shirt",
+              ex_c: "Shirt là áo (quần áo), còn lại là môn thể thao.", ex_w: "Loại bỏ từ liên quan đến quần áo thay vì thể thao." },
+            { ex: U6_T1, q: "A. socks / B. dress / C. shorts / D. pants", t: "mc", opts: ["socks", "dress", "shorts", "pants"], ans: "dress",
+              ex_c: "Dress (cái váy) là số ít, còn lại là các món đồ luôn ở dạng số nhiều (có chữ s).", ex_w: "Nhìn vào chữ cái cuối: socks, shorts, pants đều có 's' vì nó có 2 ống/2 chiếc. Dress thì không." },
+            { ex: U6_T1, q: "A. jeans / B. boots / C. skirt / D. shorts", t: "mc", opts: ["jeans", "boots", "skirt", "shorts"], ans: "skirt",
+              ex_c: "Skirt số ít, còn lại số nhiều có s.", ex_w: "Giống câu trước, hãy chọn từ số ít không có 's' ở cuối." },
+            { ex: U6_T1, q: "A. belt / B. scarf / C. sweater / D. skiing", t: "mc", opts: ["belt", "scarf", "sweater", "skiing"], ans: "skiing",
+              ex_c: "Skiing là môn trượt tuyết, còn lại là phụ kiện/quần áo.", ex_w: "Belt (thắt lưng), scarf (khăn quàng), sweater (áo len). Hãy chọn môn thể thao." },
+            { ex: U6_T1, q: "A. watch TV / B. shirt / C. T-shirt / D. boots", t: "mc", opts: ["watch TV", "shirt", "T-shirt", "boots"], ans: "watch TV",
+              ex_c: "Watch TV là hành động, còn lại là trang phục.", ex_w: "Hãy tìm một hành động, không phải là quần áo mang trên người." },
+            { ex: U6_T1, q: "A. soccer / B. tennis / C. go out / D. badminton", t: "mc", opts: ["soccer", "tennis", "go out", "badminton"], ans: "go out",
+              ex_c: "Go out là động từ (đi chơi), còn lại là danh từ môn thể thao.", ex_w: "Hãy tìm từ là hành động (đi ra ngoài)." },
 
-            { id: 44, type: 'mcq', task: 'UNIT 6 - Task 2: Choose the best answer', q: '______ do you want? I want a dress. | A. how | B. where | C. what | D. when', correct: 'C. what', theory: 'Hỏi bạn muốn CÁI GÌ dùng từ để hỏi "What".' },
-            { id: 45, type: 'mcq', task: 'UNIT 6 - Task 2: Choose the best answer', q: 'She ______ a shirt. | A. have | B. like | C. wants | D. go', correct: 'C. wants', theory: 'Chủ ngữ "She" (ngôi 3 số ít) động từ phải thêm "s" (wants).' },
-            { id: 46, type: 'mcq', task: 'UNIT 6 - Task 2: Choose the best answer', q: 'What do you want? I want ______ socks. | A. a | B. an | C. some | D. can', correct: 'C. some', theory: '"socks" là danh từ số nhiều nên dùng "some" (một vài), không dùng a/an.' },
-            { id: 47, type: 'mcq', task: 'UNIT 6 - Task 2: Choose the best answer', q: 'I’m wearing a red ______. | A. boots | B. jeans | C. shirt | D. pants', correct: 'C. shirt', theory: 'Có mạo từ "a" (một) nên danh từ phía sau phải là số ít (shirt).' },
-            { id: 48, type: 'mcq', task: 'UNIT 6 - Task 2: Choose the best answer', q: 'What ______ you wearing? | A. is | B. am | C. are | D. a', correct: 'C. are', theory: 'Chủ ngữ "you" đi với tobe là "are".' },
-            { id: 49, type: 'mcq', task: 'UNIT 6 - Task 2: Choose the best answer', q: 'Are ______ your pants? Yes, They are. | A. those | B. this | C. that | D. it', correct: 'A. those', theory: '"pants" là số nhiều, và câu hỏi "Are...", nên dùng đại từ chỉ định số nhiều "those".' },
-            { id: 50, type: 'mcq', task: 'UNIT 6 - Task 2: Choose the best answer', q: 'Is that ______ jacket? Yes, it is. | A. she | B. you | C. your | D. me', correct: 'C. your', theory: 'Cần tính từ sở hữu "your" (của bạn) đứng trước danh từ "jacket".' },
+            { ex: U6_T2, q: "______ do you want? I want a dress.", t: "mc", opts: ["how", "where", "what", "when"], ans: "what",
+              ex_c: "Hỏi muốn cái gì dùng 'What'.", ex_w: "Câu trả lời là 'a dress' (một cái váy - đồ vật). Để hỏi về đồ vật, ta dùng từ What (cái gì)." },
+            { ex: U6_T2, q: "She ______ a shirt.", t: "mc", opts: ["have", "like", "wants", "go"], ans: "wants",
+              ex_c: "Chủ ngữ She (số ít) nên động từ phải thêm 's' -> wants.", ex_w: "She là một người (số ít). Động từ đi theo phải có 's' hoặc 'es' ở cuối." },
+            { ex: U6_T2, q: "What do you want? I want ______ socks.", t: "mc", opts: ["a", "an", "some", "can"], ans: "some",
+              ex_c: "Socks số nhiều nên đi với 'some' (một vài).", ex_w: "Socks có chữ 's' (số nhiều). 'a' và 'an' chỉ dùng cho số ít (1 cái)." },
+            { ex: U6_T2, q: "I’m wearing a red ______.", t: "mc", opts: ["boots", "jeans", "shirt", "pants"], ans: "shirt",
+              ex_c: "Phía trước có 'a' (một cái), nên danh từ phía sau phải số ít (không có s).", ex_w: "Có chữ 'a' nghĩa là MỘT. Các từ boots, jeans, pants đều có chữ 's' (số nhiều). Chọn từ số ít!" },
+            { ex: U6_T2, q: "What ______ you wearing?", t: "mc", opts: ["is", "am", "are", "a"], ans: "are",
+              ex_c: "Chủ ngữ 'you' đi với động từ tobe 'are'.", ex_w: "You luôn luôn phải đi với chữ 'are' nha con." },
+            { ex: U6_T2, q: "Are ______ your pants? Yes, They are.", t: "mc", opts: ["those", "this", "that", "it"], ans: "those",
+              ex_c: "Trả lời là 'They' (số nhiều), tobe là 'Are', do đó phải dùng 'those'.", ex_w: "This, that, it chỉ đi với số ít (is). Ở đây có chữ Are, bắt buộc chọn số nhiều (those)." },
+            { ex: U6_T2, q: "Is that ______ jacket? Yes, it is.", t: "mc", opts: ["she", "you", "your", "me"], ans: "your",
+              ex_c: "Cần một tính từ sở hữu đứng trước danh từ 'jacket'.", ex_w: "Jacket là cái áo. Phải là áo CỦA BẠN (your). 'You' chỉ là 'bạn', không đứng trước danh từ được." },
 
-            { id: 51, type: 'reorder', task: 'UNIT 6 - Task 3: Put the words in order', words: 'I/want/some/socks.', correct: 'I want some socks.', theory: 'Mô tả ý muốn: I want + some + N(số nhiều).' },
-            { id: 52, type: 'reorder', task: 'UNIT 6 - Task 3: Put the words in order', words: 'What/do/you/want?', correct: 'What do you want?', theory: 'Câu hỏi: What + do + you + want?' },
-            { id: 53, type: 'reorder', task: 'UNIT 6 - Task 3: Put the words in order', words: 'I/want/a/dress.', correct: 'I want a dress.', theory: 'Dùng mạo từ "a" trước danh từ số ít đếm được.' },
-            { id: 54, type: 'reorder', task: 'UNIT 6 - Task 3: Put the words in order', words: 'She/wants/some/pants.', correct: 'She wants some pants.', theory: 'Chủ ngữ She -> wants thêm s.' },
-            { id: 55, type: 'reorder', task: 'UNIT 6 - Task 3: Put the words in order', words: 'What/are/you/wearing?', correct: 'What are you wearing?', theory: 'Hỏi đang mặc gì: What + are + you + wearing?' },
-            { id: 56, type: 'reorder', task: 'UNIT 6 - Task 3: Put the words in order', words: 'I’m/wearing/a/red/dress.', correct: 'I’m wearing a red dress.', theory: 'Tính từ màu sắc (red) đứng trước danh từ (dress).' },
-            { id: 57, type: 'reorder', task: 'UNIT 6 - Task 3: Put the words in order', words: 'I’m/wearing/black/boots.', correct: 'I’m wearing black boots.', theory: 'Boots số nhiều nên không dùng "a".' },
-            { id: 58, type: 'reorder', task: 'UNIT 6 - Task 3: Put the words in order', words: 'Is/that/your/hat?/Yes,/it/is.', correct: 'Is that your hat? Yes, it is.', theory: 'Hỏi với số ít: Is that...? Trả lời: Yes, it is.' },
-            { id: 59, type: 'reorder', task: 'UNIT 6 - Task 3: Put the words in order', words: 'Are/those/your/jeans?/No,/they/aren’t.', correct: 'Are those your jeans? No, they aren’t.', theory: 'Hỏi với số nhiều: Are those...? Trả lời: No, they aren’t.' },
-            { id: 60, type: 'reorder', task: 'UNIT 6 - Task 3: Put the words in order', words: 'What/do/you/wear/at/school?', correct: 'What do you wear at school?', theory: 'Câu hỏi thường tại: What + do you wear + at school?' },
+            { ex: U6_T3, q: "want/ I/ some/ socks.", t: "fill", ans: ["i want some socks"], ex_c: "Chính xác!", ex_w: "Chủ ngữ + want + đồ vật (I want + some socks)." },
+            { ex: U6_T3, q: "do/ What/ want/ you?", t: "fill", ans: ["what do you want"], ex_c: "Chính xác!", ex_w: "Câu hỏi: What + do + you + want?" },
+            { ex: U6_T3, q: "a/ I/ want/ dress.", t: "fill", ans: ["i want a dress"], ex_c: "Chính xác!", ex_w: "I want + số lượng + đồ vật." },
+            { ex: U6_T3, q: "wants/ She/ pants/ some.", t: "fill", ans: ["she wants some pants"], ex_c: "Chính xác!", ex_w: "She wants + số lượng (some) + pants." },
+            { ex: U6_T3, q: "are/ What/ wearing/ you?", t: "fill", ans: ["what are you wearing"], ex_c: "Chính xác!", ex_w: "Câu hỏi hiện tại tiếp diễn: What + are + you + wearing?" },
+            { ex: U6_T3, q: "wearing/ I’m/ a/ dress/ red.", t: "fill", ans: ["i'm wearing a red dress", "i am wearing a red dress"], ex_c: "Chính xác!", ex_w: "Màu sắc (red) phải đứng trước đồ vật (dress)." },
+            { ex: U6_T3, q: "boots/ black/ wearing/ I’m.", t: "fill", ans: ["i'm wearing black boots", "i am wearing black boots"], ex_c: "Chính xác!", ex_w: "Tương tự, tính từ màu (black) đứng trước (boots)." },
+            { ex: U6_T3, q: "that/ your/ is/ hat? is/ It,/ Yes.", t: "fill", ans: ["is that your hat? yes, it is.", "is that your hat yes it is"], ex_c: "Chính xác!", ex_w: "Câu 1: Is that your hat? Câu 2: Yes, it is." },
+            { ex: U6_T3, q: "jeans/ those/ Are/ your? aren’t,/ they/ No.", t: "fill", ans: ["are those your jeans? no, they aren't.", "are those your jeans no they aren't"], ex_c: "Chính xác!", ex_w: "Câu 1: Are those your jeans? Câu 2: No, they aren't." },
+            { ex: U6_T3, q: "wear/ at/ school/ What/ you/ do?", t: "fill", ans: ["what do you wear at school"], ex_c: "Chính xác!", ex_w: "What + do + you + wear + at school?" },
 
-            { id: 61, type: 'input', task: 'UNIT 6 - Task 4: Find a mistake and correct it', q: 'Câu sai: I want a socks.', correct: 'I want some socks.', theory: '"socks" luôn ở số nhiều, không được dùng mạo từ "a". Phải thay bằng "some" hoặc bỏ "a".' },
-            { id: 62, type: 'input', task: 'UNIT 6 - Task 4: Find a mistake and correct it', q: 'Câu sai: Is those your pajamas?', correct: 'Are those your pajamas?', theory: '"those" và "pajamas" đều là số nhiều, phải dùng tobe "Are".' },
-            { id: 63, type: 'input', task: 'UNIT 6 - Task 4: Find a mistake and correct it', q: 'Câu sai: What do your want?', correct: 'What do you want?', theory: 'Làm chủ ngữ phải dùng đại từ "you" (bạn), không dùng tính từ sở hữu "your".' },
-            { id: 64, type: 'input', task: 'UNIT 6 - Task 4: Find a mistake and correct it', q: 'Câu sai: I like my unifrom.', correct: 'I like my uniform.', theory: 'Sai chính tả chữ đồng phục: uniform.' },
-            { id: 65, type: 'input', task: 'UNIT 6 - Task 4: Find a mistake and correct it', q: 'Câu sai: Are those your sneaker?', correct: 'Are those your sneakers?', theory: 'Đã dùng "those" (những cái kia) thì danh từ giày (sneakers) phải thêm "s".' },
+            { ex: U6_T4, q: "I want a socks.", t: "fill", ans: ["i want some socks", "i want socks"], ex_c: "Đúng! Socks là số nhiều nên thay 'a' bằng 'some' hoặc bỏ hẳn.", ex_w: "Socks có 's' ở cuối (số nhiều). Chữ 'a' nghĩa là MỘT. Con hãy thay chữ 'a' bằng chữ 'some' nhé." },
+            { ex: U6_T4, q: "Is those your pajamas?", t: "fill", ans: ["are those your pajamas", "is that your pajama"], ex_c: "Those và pajamas là số nhiều, phải dùng Are.", ex_w: "Those là số nhiều, nên động từ Tobe đứng đầu câu không thể là 'Is' được. Đổi Is thành Are." },
+            { ex: U6_T4, q: "What do your want?", t: "fill", ans: ["what do you want"], ex_c: "Sau do là chủ ngữ 'you', không phải sở hữu 'your'.", ex_w: "Chữ 'your' nghĩa là 'của bạn' chỉ dùng khi có danh từ phía sau. Ở đây phải dùng chữ 'you' (bạn)." },
+            { ex: U6_T4, q: "I like my unifrom.", t: "fill", ans: ["i like my uniform"], ex_c: "Sai chính tả chữ uniform.", ex_w: "Đọc kỹ chữ cuối nhé! Viết đúng của đồng phục là u-n-i-f-o-r-m." },
+            { ex: U6_T4, q: "Are those your sneaker?", t: "fill", ans: ["are those your sneakers"], ex_c: "Những chiếc giày luôn có đôi, phải thêm 's'.", ex_w: "Sneaker (giày thể thao) có đôi có cặp. Có chữ 'Are those' (những cái kia) nên chữ sneaker phải thêm 's' vào cuối." },
 
-            // ================= UNIT 7 =================
-            { id: 66, type: 'mcq', task: 'UNIT 7 - Task 1: Circle the odd one out', q: 'A. toy | B. doll | C. robot | D. car', correct: 'A. toy', theory: '"toy" là danh từ chỉ chung (đồ chơi), các từ còn lại là tên cụ thể của từng loại đồ chơi.' },
-            { id: 67, type: 'mcq', task: 'UNIT 7 - Task 1: Circle the odd one out', q: 'A. big | B. scarf | C. tie | D. belt', correct: 'A. big', theory: '"big" là tính từ (to lớn), các từ còn lại là phụ kiện quần áo.' },
-            { id: 68, type: 'mcq', task: 'UNIT 7 - Task 1: Circle the odd one out', q: 'A. small | B. hot | C. big | D. doll', correct: 'D. doll', theory: '"doll" là danh từ, các từ còn lại là tính từ.' },
-            { id: 69, type: 'mcq', task: 'UNIT 7 - Task 1: Circle the odd one out', q: 'A. many | B. marble | C. dice | D. card', correct: 'A. many', theory: '"many" là lượng từ (nhiều), các từ còn lại là đồ chơi.' },
-            { id: 70, type: 'mcq', task: 'UNIT 7 - Task 1: Circle the odd one out', q: 'A. six | B. eight | C. car | D. ten', correct: 'C. car', theory: '"car" là đồ chơi, các từ còn lại là số đếm.' },
-            { id: 71, type: 'mcq', task: 'UNIT 7 - Task 1: Circle the odd one out', q: 'A. in | B. on | C. under | D. ball', correct: 'D. ball', theory: '"ball" là danh từ, các từ còn lại là giới từ chỉ vị trí.' },
-            { id: 72, type: 'mcq', task: 'UNIT 7 - Task 1: Circle the odd one out', q: 'A. wardrobe | B. toy box | C. chair | D. put', correct: 'D. put', theory: '"put" (đặt, để) là động từ, các từ còn lại là đồ đạc trong nhà.' },
+            // --- UNIT 7 ---
+            { ex: U7_T1, q: "A. toy / B. doll / C. robot / D. car", t: "mc", opts: ["toy", "doll", "robot", "car"], ans: "toy",
+              ex_c: "'Toy' là từ chỉ chung, các từ khác là món đồ chơi cụ thể.", ex_w: "Doll, robot, car là tên món đồ cụ thể. Toy (đồ chơi) là từ dùng chung." },
+            { ex: U7_T1, q: "A. big / B. scarf / C. tie / D. belt", t: "mc", opts: ["big", "scarf", "tie", "belt"], ans: "big",
+              ex_c: "Big là tính từ, còn lại là phụ kiện.", ex_w: "Scarf, tie, belt là đồ dùng đeo trên người. Big là từ miêu tả kích thước (to)." },
+            { ex: U7_T1, q: "A. small / B. hot / C. big / D. doll", t: "mc", opts: ["small", "hot", "big", "doll"], ans: "doll",
+              ex_c: "Doll là danh từ, các từ kia là tính từ.", ex_w: "Small, hot, big là tính từ. Doll là đồ chơi." },
+            { ex: U7_T1, q: "A. many / B. marble / C. dice / D. card", t: "mc", opts: ["many", "marble", "dice", "card"], ans: "many",
+              ex_c: "Many chỉ số lượng, còn lại là đồ chơi nhỏ.", ex_w: "Marble (bi), dice (xúc xắc), card (thẻ bài) là đồ chơi. Many (nhiều) không phải." },
+            { ex: U7_T1, q: "A. six / B. eight / C. car / D. ten", t: "mc", opts: ["six", "eight", "car", "ten"], ans: "car",
+              ex_c: "Car là xe hơi đồ chơi, còn lại là số đếm.", ex_w: "Six, eight, ten đều là chữ số. Chọn từ không phải số!" },
+            { ex: U7_T1, q: "A. in / B. on / C. under / D. ball", t: "mc", opts: ["in", "on", "under", "ball"], ans: "ball",
+              ex_c: "Ball là danh từ, còn lại là giới từ chỉ vị trí.", ex_w: "Trong, trên, dưới (in, on, under) chỉ vị trí. Quả bóng (ball) thì khác." },
+            { ex: U7_T1, q: "A. wardrobe / B. toy box / C. chair / D. put", t: "mc", opts: ["wardrobe", "toy box", "chair", "put"], ans: "put",
+              ex_c: "Put là động từ (đặt/để), còn lại là đồ nội thất.", ex_w: "Tủ, hộp, ghế là đồ vật. Động từ 'đặt/để' (put) không phải đồ vật." },
 
-            { id: 73, type: 'reorder', task: 'UNIT 7 - Task 2: Put the words in order', words: 'I/can/see/a/small/doll.', correct: 'I can see a small doll.', theory: 'Tính từ (small) đứng trước danh từ (doll).' },
-            { id: 74, type: 'reorder', task: 'UNIT 7 - Task 2: Put the words in order', words: 'What/can/you/see?', correct: 'What can you see?', theory: 'Hỏi xem bạn thấy gì: What + can + S + see?' },
-            { id: 75, type: 'reorder', task: 'UNIT 7 - Task 2: Put the words in order', words: 'What/can/he/see?', correct: 'What can he see?', theory: 'Tương tự cấu trúc: What + can + he + see?' },
-            { id: 76, type: 'reorder', task: 'UNIT 7 - Task 2: Put the words in order', words: 'Is/that/your/doll?', correct: 'Is that your doll?', theory: 'Câu hỏi: Is that + tính từ sở hữu + N?' },
-            { id: 77, type: 'reorder', task: 'UNIT 7 - Task 2: Put the words in order', words: 'How/many/marbles/do/you/have?', correct: 'How many marbles do you have?', theory: 'Hỏi số lượng: How many + N(số nhiều) + do you have?' },
-            { id: 78, type: 'reorder', task: 'UNIT 7 - Task 2: Put the words in order', words: 'How/many/blocks/do/you/have?', correct: 'How many blocks do you have?', theory: 'Sau How many danh từ phải thêm "s" (blocks).' },
-            { id: 79, type: 'reorder', task: 'UNIT 7 - Task 2: Put the words in order', words: 'Put/the/car/in/the/toy/box.', correct: 'Put the car in the toy box.', theory: 'Câu mệnh lệnh: Put + vật + giới từ + vị trí.' },
-            { id: 80, type: 'reorder', task: 'UNIT 7 - Task 2: Put the words in order', words: 'Put/the/robot/on/the/table.', correct: 'Put the robot on the table.', theory: 'Trên bàn dùng giới từ "on".' },
-            { id: 81, type: 'reorder', task: 'UNIT 7 - Task 2: Put the words in order', words: 'Put/the/ball/under/the/chair.', correct: 'Put the ball under the chair.', theory: 'Dưới ghế dùng giới từ "under".' },
+            { ex: U7_T2, q: "see/ I/ a/ doll/ small/ can.", t: "fill", ans: ["i can see a small doll"], ex_c: "Tính từ 'small' đứng trước danh từ 'doll'.", ex_w: "Cấu trúc: I can see + một (a) + kích thước (small) + con búp bê (doll)." },
+            { ex: U7_T2, q: "can/ you/ what/ see?", t: "fill", ans: ["what can you see"], ex_c: "Chính xác!", ex_w: "Từ để hỏi (What) + can + chủ ngữ (you) + see?" },
+            { ex: U7_T2, q: "he/ What/ see/ can?", t: "fill", ans: ["what can he see"], ex_c: "Chính xác!", ex_w: "Tương tự: What + can + he + see?" },
+            { ex: U7_T2, q: "that/ Is/ your/ doll?", t: "fill", ans: ["is that your doll"], ex_c: "Chính xác!", ex_w: "Is that + đồ của bạn (your doll)?" },
+            { ex: U7_T2, q: "How/ do/ you/ many/ marbles/ have/?", t: "fill", ans: ["how many marbles do you have"], ex_c: "Chính xác!", ex_w: "Cấu trúc hỏi số lượng: How many + danh từ số nhiều (marbles) + do you have?" },
+            { ex: U7_T2, q: "many/ How/ you/ blocks/ do/ have/?", t: "fill", ans: ["how many blocks do you have"], ex_c: "Chính xác!", ex_w: "How many + blocks + do you have?" },
+            { ex: U7_T2, q: "toy box/ Put/ the/ car/ in/ the.", t: "fill", ans: ["put the car in the toy box"], ex_c: "Chính xác!", ex_w: "Hành động (Put) + món đồ (the car) + vị trí (in the toy box)." },
+            { ex: U7_T2, q: "on/ table/ the/ Put/ robot/ the.", t: "fill", ans: ["put the robot on the table"], ex_c: "Chính xác!", ex_w: "Đặt con robot lên bàn: Put the robot + on the table." },
+            { ex: U7_T2, q: "under/ ball/ the/ Put/ chair/ the.", t: "fill", ans: ["put the ball under the chair"], ex_c: "Chính xác!", ex_w: "Đặt trái banh dưới gầm ghế: Put the ball + under the chair." },
 
-            { id: 82, type: 'input', task: 'UNIT 7 - Task 3: Math (Gõ chữ số tiếng Anh)', q: 'Eleven plus five is __________.', correct: 'sixteen', theory: '11 + 5 = 16 (sixteen).' },
-            { id: 83, type: 'input', task: 'UNIT 7 - Task 3: Math (Gõ chữ số tiếng Anh)', q: 'Nine plus eight is __________.', correct: 'seventeen', theory: '9 + 8 = 17 (seventeen).' },
-            { id: 84, type: 'input', task: 'UNIT 7 - Task 3: Math (Gõ chữ số tiếng Anh)', q: 'Seven minus two is __________.', correct: 'five', theory: '7 - 2 = 5 (five).' },
-            { id: 85, type: 'input', task: 'UNIT 7 - Task 3: Math (Gõ chữ số tiếng Anh)', q: 'Sixteen plus four is __________.', correct: 'twenty', theory: '16 + 4 = 20 (twenty).' },
-            { id: 86, type: 'input', task: 'UNIT 7 - Task 3: Math (Gõ chữ số tiếng Anh)', q: 'Twenty minus four is __________.', correct: 'sixteen', theory: '20 - 4 = 16 (sixteen).' },
+            { ex: U7_T3, q: "11 + 5 = 16 (Gõ câu tiếng Anh)", t: "fill", ans: ["eleven plus five is sixteen"], ex_c: "Tuyệt vời, phép cộng là plus, bằng là is.", ex_w: "Cộng đọc là 'plus'. Bằng đọc là 'is'. 11 (eleven) + 5 (five) = 16 (sixteen). Hãy gõ nguyên câu." },
+            { ex: U7_T3, q: "9 + 8 = 17 (Gõ câu tiếng Anh)", t: "fill", ans: ["nine plus eight is seventeen"], ex_c: "Đúng!", ex_w: "Gõ thành chữ: 9 (nine) plus 8 (eight) is 17 (seventeen)." },
+            { ex: U7_T3, q: "7 - 2 = 5 (Gõ câu tiếng Anh)", t: "fill", ans: ["seven minus two is five"], ex_c: "Trừ là minus, chính xác!", ex_w: "Trừ đọc là 'minus'. 7 (seven) minus 2 (two) is 5 (five)." },
+            { ex: U7_T3, q: "16 + 4 = 20 (Gõ câu tiếng Anh)", t: "fill", ans: ["sixteen plus four is twenty"], ex_c: "Đúng!", ex_w: "16 (sixteen) plus 4 (four) is 20 (twenty)." },
+            { ex: U7_T3, q: "20 - 4 = 16 (Gõ câu tiếng Anh)", t: "fill", ans: ["twenty minus four is sixteen"], ex_c: "Đúng!", ex_w: "20 (twenty) minus 4 (four) is 16 (sixteen)." },
 
-            { id: 87, type: 'mcq', task: 'UNIT 7 - Task 4: Choose the best answer', q: '______ the ball in the toy box. | A. To put | B. Put | C. putting | D. Puts', correct: 'B. Put', theory: 'Câu mệnh lệnh luôn bắt đầu bằng Động từ nguyên thể (không to).' },
-            { id: 88, type: 'mcq', task: 'UNIT 7 - Task 4: Choose the best answer', q: 'The red car is ______ the table. | A. dice | B. block | C. under | D. card', correct: 'C. under', theory: 'Cần một giới từ chỉ vị trí (dưới cái bàn).' },
-            { id: 89, type: 'mcq', task: 'UNIT 7 - Task 4: Choose the best answer', q: '______ cards do you have? I have three cards. | A. How old | B. How many | C. How | D. What', correct: 'B. How many', theory: 'Hỏi về số lượng đếm được dùng "How many".' },
-            { id: 90, type: 'mcq', task: 'UNIT 7 - Task 4: Choose the best answer', q: '______ can you see? | A. How old | B. How many | C. How | D. What', correct: 'D. What', theory: 'Hỏi xem thấy cái GÌ dùng "What".' },
+            { ex: U7_T4, q: "______ the ball in the toy box.", t: "mc", opts: ["To put", "put", "putting", "Puts"], ans: "put",
+              ex_c: "Câu mệnh lệnh bắt đầu bằng động từ nguyên thể (không chia).", ex_w: "Đứng đầu câu mệnh lệnh (sai khiến ai làm gì) thì động từ giữ nguyên, không thêm s hay ing." },
+            { ex: U7_T4, q: "The red car is ______ the table.", t: "mc", opts: ["dice", "block", "under", "card"], ans: "under",
+              ex_c: "Cần một giới từ chỉ vị trí (dưới cái bàn).", ex_w: "Chỗ trống này cần một từ chỉ VỊ TRÍ để nối xe hơi và cái bàn. Trong 4 từ chỉ có 'under' là vị trí." },
+            { ex: U7_T4, q: "______ cards do you have? I have three cards.", t: "mc", opts: ["How old", "How many", "How", "What"], ans: "How many",
+              ex_c: "Câu trả lời là số lượng (three) -> Dùng How many.", ex_w: "Họ trả lời là '3 thẻ bài'. Để hỏi 'Bao nhiêu' thì ta dùng cụm từ 'How many'." },
+            { ex: U7_T4, q: "______ can you see?", t: "mc", opts: ["How old", "How many", "How", "What"], ans: "What",
+              ex_c: "Hỏi 'Bạn có thể nhìn thấy cái gì?'", ex_w: "Câu này không có danh từ đằng sau nên không thể dùng How many. Để hỏi 'Cái gì' thì dùng What." },
 
-            // ================= UNIT 8 =================
-            { id: 91, type: 'mcq', task: 'UNIT 8 - Task 1: Circle the odd one out', q: 'A. banana | B. cupcake | C. donut | D. scarf', correct: 'D. scarf', theory: '"scarf" là khăn quàng (trang phục), các từ còn lại là đồ ăn.' },
-            { id: 92, type: 'mcq', task: 'UNIT 8 - Task 1: Circle the odd one out', q: 'A. on | B. robot | C. in | D. under', correct: 'B. robot', theory: 'robot là đồ chơi, còn lại là giới từ.' },
-            { id: 93, type: 'mcq', task: 'UNIT 8 - Task 1: Circle the odd one out', q: 'A. card | B. dice | C. block | D. orange', correct: 'D. orange', theory: 'orange (quả cam) là đồ ăn, còn lại là đồ chơi.' },
-            { id: 94, type: 'mcq', task: 'UNIT 8 - Task 1: Circle the odd one out', q: 'A. egg | B. wardrobe | C. potato | D. tomato', correct: 'B. wardrobe', theory: 'wardrobe là tủ quần áo, còn lại là thức ăn.' },
-            { id: 95, type: 'mcq', task: 'UNIT 8 - Task 1: Circle the odd one out', q: 'A. apple | B. banana | C. socks | D. orange', correct: 'C. socks', theory: 'socks là tất, còn lại là trái cây.' },
-            { id: 96, type: 'mcq', task: 'UNIT 8 - Task 1: Circle the odd one out', q: 'A. fries | B. T-shirt | C. hat | D. skirt', correct: 'A. fries', theory: 'fries là khoai tây chiên, còn lại là quần áo.' },
-            { id: 97, type: 'mcq', task: 'UNIT 8 - Task 1: Circle the odd one out', q: 'A. ice creams | B. bananas | C. pizza | D. potatoes', correct: 'C. pizza', theory: '"pizza" không có "s" (số ít/không đếm được), các từ còn lại đang ở dạng số nhiều.' },
-            { id: 98, type: 'mcq', task: 'UNIT 8 - Task 1: Circle the odd one out', q: 'A. knife | B. fork | C. spoon | D. food', correct: 'D. food', theory: '"food" là thức ăn chung, còn lại là dụng cụ ăn uống (dao, dĩa, thìa).' },
-            { id: 99, type: 'mcq', task: 'UNIT 8 - Task 1: Circle the odd one out', q: 'A. chopsticks | B. noodles | C. chicken | D. fish', correct: 'A. chopsticks', theory: '"chopsticks" là đôi đũa (dụng cụ), còn lại là món ăn.' },
+            // --- UNIT 8 ---
+            { ex: U8_T1, q: "A. banana / B. cupcake / C. donut / D. scarf", t: "mc", opts: ["banana", "cupcake", "donut", "scarf"], ans: "scarf",
+              ex_c: "Scarf là cái khăn quàng cổ, còn lại là đồ ăn.", ex_w: "Hãy loại bỏ từ không ăn được!" },
+            { ex: U8_T1, q: "A. on / B. robot / C. in / D. under", t: "mc", opts: ["on", "robot", "in", "under"], ans: "robot",
+              ex_c: "Robot là đồ vật, còn lại là vị trí.", ex_w: "Trên, trong, dưới (on, in, under). Từ nào không phải nhóm này?" },
+            { ex: U8_T1, q: "A. card / B. dice / C. block / D. orange", t: "mc", opts: ["card", "dice", "block", "orange"], ans: "orange",
+              ex_c: "Orange (quả cam) là đồ ăn, còn lại là đồ chơi.", ex_w: "Loại bỏ từ ăn được ra khỏi nhóm đồ chơi." },
+            { ex: U8_T1, q: "A. egg / B. wardrobe / C. potato / D. tomato", t: "mc", opts: ["egg", "wardrobe", "potato", "tomato"], ans: "wardrobe",
+              ex_c: "Wardrobe (tủ quần áo) là nội thất, còn lại là thực phẩm.", ex_w: "Cái nào không bỏ vô chảo xào nấu được?" },
+            { ex: U8_T1, q: "A. apple / B. banana / C. socks / D. orange", t: "mc", opts: ["apple", "banana", "socks", "orange"], ans: "socks",
+              ex_c: "Socks (đôi tất) là quần áo, còn lại là trái cây.", ex_w: "Cái tất (socks) đi ở chân, không ăn được nha." },
+            { ex: U8_T1, q: "A. fries / B. T-shirt / C. hat / D. skirt", t: "mc", opts: ["fries", "T-shirt", "hat", "skirt"], ans: "fries",
+              ex_c: "Fries (khoai tây chiên) là đồ ăn, còn lại là trang phục.", ex_w: "Cái nào bỏ vào miệng nhai được?" },
+            { ex: U8_T1, q: "A. ice creams / B. bananas / C. pizza / D. potatoes", t: "mc", opts: ["ice creams", "bananas", "pizza", "potatoes"], ans: "pizza",
+              ex_c: "Pizza đang ở dạng số ít (không s), các món kia đều số nhiều.", ex_w: "Nhìn đuôi các chữ. Các từ kia đều thêm 's/es' (số nhiều). Pizza thì không." },
+            { ex: U8_T1, q: "A. knife / B. fork / C. spoon / D. food", t: "mc", opts: ["knife", "fork", "spoon", "food"], ans: "food",
+              ex_c: "Food là từ chung (thức ăn), còn lại là dụng cụ ăn uống.", ex_w: "Dao, nĩa, muỗng là dụng cụ. Còn 'food' là đồ ăn." },
+            { ex: U8_T1, q: "A. chopsticks / B. noodles / C. chicken / D. fish", t: "mc", opts: ["chopsticks", "noodles", "chicken", "fish"], ans: "chopsticks",
+              ex_c: "Chopsticks là đũa (dụng cụ), còn lại là thức ăn.", ex_w: "Cái nào là dụng cụ gắp đồ ăn chứ không nuốt được?" },
 
-            { id: 100, type: 'input', task: 'UNIT 8 - Task 2: Find a mistake and correct it', q: 'Câu sai: There is an donut.', correct: 'There is a donut.', theory: 'Từ "donut" bắt đầu bằng phụ âm "d" nên phải dùng mạo từ "a".' },
-            { id: 101, type: 'input', task: 'UNIT 8 - Task 2: Find a mistake and correct it', q: 'Câu sai: There is a apple.', correct: 'There is an apple.', theory: 'Từ "apple" bắt đầu bằng nguyên âm "a" nên phải dùng mạo từ "an".' },
-            { id: 102, type: 'input', task: 'UNIT 8 - Task 2: Find a mistake and correct it', q: 'Câu sai: There is three cupcakes.', correct: 'There are three cupcakes.', theory: 'Số nhiều (three) nên phải dùng tobe là "are".' },
-            { id: 103, type: 'input', task: 'UNIT 8 - Task 2: Find a mistake and correct it', q: 'Câu sai: There are five orange.', correct: 'There are five oranges.', theory: 'Số lượng 5 thì danh từ "orange" phải thêm "s" thành "oranges".' },
-            { id: 104, type: 'input', task: 'UNIT 8 - Task 2: Find a mistake and correct it', q: 'Câu sai: There are a block on the table.', correct: 'There is a block on the table.', theory: 'Có 1 khối đồ chơi (a block) nên phải dùng tobe số ít "is".' },
-            { id: 105, type: 'input', task: 'UNIT 8 - Task 2: Find a mistake and correct it', q: 'Câu sai: There is a onion on the table.', correct: 'There is an onion on the table.', theory: '"onion" bắt đầu bằng nguyên âm "o" nên dùng mạo từ "an".' },
-            { id: 106, type: 'input', task: 'UNIT 8 - Task 2: Find a mistake and correct it', q: 'Câu sai: Are there any potato?', correct: 'Are there any potatoes?', theory: 'Sau "any" trong câu hỏi đếm được phải dùng danh từ số nhiều (potatoes).' },
-            { id: 107, type: 'input', task: 'UNIT 8 - Task 2: Find a mistake and correct it', q: 'Câu sai: I have four car.', correct: 'I have four cars.', theory: 'Số đếm "four" (4) thì danh từ đếm được phải thêm "s".' },
+            { ex: U8_T2, q: "There is an donut.", t: "fill", ans: ["there is a donut"], ex_c: "'donut' bắt đầu bằng phụ âm 'd', dùng 'a'.", ex_w: "Chữ donut bắt đầu bằng chữ 'd'. Chỉ dùng 'an' khi từ bắt đầu bằng u,e,o,a,i. Đổi 'an' thành 'a'." },
+            { ex: U8_T2, q: "There is a apple.", t: "fill", ans: ["there is an apple"], ex_c: "'apple' bắt đầu bằng nguyên âm 'a', dùng 'an'.", ex_w: "Chữ apple bắt đầu bằng chữ a (nằm trong u,e,o,a,i). Phải dùng 'an'." },
+            { ex: U8_T2, q: "There is three cupcakes.", t: "fill", ans: ["there are three cupcakes"], ex_c: "Số lượng là 3 (số nhiều) -> dùng There are.", ex_w: "Three (3) là số nhiều. Tobe phải đi chung với số nhiều là 'are'. Đổi is thành are." },
+            { ex: U8_T2, q: "There are five orange.", t: "fill", ans: ["there are five oranges"], ex_c: "Five là số nhiều -> danh từ phải thêm 's'.", ex_w: "Có 5 quả cam thì chữ orange phải thêm chữ 's' vào đằng sau nhé." },
+            { ex: U8_T2, q: "There are a block on the table.", t: "fill", ans: ["there is a block on the table"], ex_c: "'a block' là số ít -> dùng There is.", ex_w: "'A' nghĩa là một. Đi với một đồ vật thì Tobe phải là chữ 'is'." },
+            { ex: U8_T2, q: "There is a onion on the table.", t: "fill", ans: ["there is an onion on the table"], ex_c: "'onion' bắt đầu bằng âm 'o', dùng 'an'.", ex_w: "Onion bắt đầu bằng chữ o. Phải dùng chữ 'an'." },
+            { ex: U8_T2, q: "Are there any potato?", t: "fill", ans: ["are there any potatoes"], ex_c: "Sau 'any' trong câu hỏi đếm được dùng số nhiều (potatoes).", ex_w: "Trong câu hỏi 'Are there any...', đồ vật phía sau phải luôn ở dạng số nhiều. Thêm 'es' vào potato." },
+            { ex: U8_T2, q: "I have four car.", t: "fill", ans: ["i have four cars"], ex_c: "Bốn là số nhiều -> cars.", ex_w: "Có tận 4 chiếc xe, chữ car phải được thêm 's'." },
 
-            { id: 108, type: 'reorder', task: 'UNIT 8 - Task 3: Put the words in order', words: 'There/is/an/apple.', correct: 'There is an apple.', theory: 'Mô tả có 1 vật: There is + a/an + N.' },
-            { id: 109, type: 'reorder', task: 'UNIT 8 - Task 3: Put the words in order', words: 'There/are/nine/cupcakes.', correct: 'There are nine cupcakes.', theory: 'Mô tả nhiều vật: There are + số đếm + N(số nhiều).' },
-            { id: 110, type: 'reorder', task: 'UNIT 8 - Task 3: Put the words in order', words: 'There/is/a/carrot.', correct: 'There is a carrot.', theory: 'There is a carrot (Có một củ cà rốt).' },
-            { id: 111, type: 'reorder', task: 'UNIT 8 - Task 3: Put the words in order', words: 'There/are/six/bananas.', correct: 'There are six bananas.', theory: 'There are + six + bananas.' },
-            { id: 112, type: 'reorder', task: 'UNIT 8 - Task 3: Put the words in order', words: 'Is/there/a/potato?', correct: 'Is there a potato?', theory: 'Câu hỏi số ít đảo Is lên đầu: Is there a...?' },
-            { id: 113, type: 'reorder', task: 'UNIT 8 - Task 3: Put the words in order', words: 'Are/there/any/eggs/in/the/kitchen?', correct: 'Are there any eggs in the kitchen?', theory: 'Câu hỏi số nhiều: Are there + any + N(số nhiều) + vị trí?' },
-            { id: 114, type: 'reorder', task: 'UNIT 8 - Task 3: Put the words in order', words: 'Are/there/any/apples?', correct: 'Are there any apples?', theory: 'Câu hỏi: Có quả táo nào không?' },
-            { id: 115, type: 'reorder', task: 'UNIT 8 - Task 3: Put the words in order', words: 'Would/you/like/some/apples?', correct: 'Would you like some apples?', theory: 'Lời mời lịch sự: Would you like some...?' },
-            { id: 116, type: 'reorder', task: 'UNIT 8 - Task 3: Put the words in order', words: 'I/eat/noodles/with/chopsticks.', correct: 'I eat noodles with chopsticks.', theory: 'Ăn mì bằng đũa: ...with chopsticks.' },
-            { id: 117, type: 'reorder', task: 'UNIT 8 - Task 3: Put the words in order', words: 'We/eat/steak/with/a/knife.', correct: 'We eat steak with a knife.', theory: 'Ăn bít tết bằng dao: ...with a knife.' },
-            { id: 118, type: 'reorder', task: 'UNIT 8 - Task 3: Put the words in order', words: 'My/favourite/food/is/chicken.', correct: 'My favourite food is chicken.', theory: 'Cấu trúc: My favourite food + is + Tên thức ăn.' },
+            { ex: U8_T3, q: "is/ There/ apple/ an.", t: "fill", ans: ["there is an apple"], ex_c: "Chính xác!", ex_w: "Có 1 quả táo: There + is + an + apple." },
+            { ex: U8_T3, q: "nine/ cupcakes/ There/ are.", t: "fill", ans: ["there are nine cupcakes"], ex_c: "Chính xác!", ex_w: "Có nhiều: There + are + số lượng + đồ vật." },
+            { ex: U8_T3, q: "carrot/ a/ is/ There.", t: "fill", ans: ["there is a carrot"], ex_c: "Chính xác!", ex_w: "There is a carrot." },
+            { ex: U8_T3, q: "six/ bananas/ are/ There.", t: "fill", ans: ["there are six bananas"], ex_c: "Chính xác!", ex_w: "There are six bananas." },
+            { ex: U8_T3, q: "a/ potato/?/ Is/ there/.", t: "fill", ans: ["is there a potato", "is there a potato?"], ex_c: "Chính xác!", ex_w: "Câu hỏi dạng Is there + a + danh từ?" },
+            { ex: U8_T3, q: "Are/ there/ any/ the/ eggs/ in/ kitchen/.", t: "fill", ans: ["are there any eggs in the kitchen", "are there any eggs in the kitchen?"], ex_c: "Chính xác!", ex_w: "Câu hỏi: Are there any + món ăn + địa điểm (in the kitchen)?" },
+            { ex: U8_T3, q: "any/ Are/ there/ apples/?", t: "fill", ans: ["are there any apples", "are there any apples?"], ex_c: "Chính xác!", ex_w: "Are there any apples?" },
+            { ex: U8_T3, q: "like/ would/ some/ you/ apples?", t: "fill", ans: ["would you like some apples"], ex_c: "Chính xác!", ex_w: "Câu mời: Would you like + some + đồ ăn?" },
+            { ex: U8_T3, q: "eat/ noodles/ I/ chopsticks/ with.", t: "fill", ans: ["i eat noodles with chopsticks"], ex_c: "Chính xác!", ex_w: "Tôi ăn (I eat) mì (noodles) bằng đũa (with chopsticks)." },
+            { ex: U8_T3, q: "we/ with/ steak/ knife/ eat.", t: "fill", ans: ["we eat steak with knife", "we eat steak with a knife"], ex_c: "Chính xác!", ex_w: "Chúng tôi ăn bít tết bằng dao: We eat steak with knife." },
+            { ex: U8_T3, q: "food/ favourite/ My/ is/ chicken.", t: "fill", ans: ["my favourite food is chicken"], ex_c: "Chính xác!", ex_w: "Món ăn yêu thích của tôi là: My favourite food + is + chicken." },
 
-            { id: 119, type: 'mcq', task: 'UNIT 8 - Task 4: Choose the correct answer', q: '______ is a cupcake for me. | A. There | B. These | C. Those', correct: 'A. There', theory: 'Cấu trúc "There is" (Có một...).' },
-            { id: 120, type: 'mcq', task: 'UNIT 8 - Task 4: Choose the correct answer', q: 'There ______ seven apples on the table. | A. have | B. are | C. is', correct: 'B. are', theory: 'Số lượng 7 (nhiều) phải dùng "There are".' },
-            { id: 121, type: 'mcq', task: 'UNIT 8 - Task 4: Choose the correct answer', q: 'There is ______ carrot in the kitchen. | A. eight | B. a | C. an', correct: 'B. a', theory: '"carrot" bắt đầu bằng phụ âm, số ít nên dùng "a".' },
-            { id: 122, type: 'mcq', task: 'UNIT 8 - Task 4: Choose the correct answer', q: 'Are there ______ tomatoes? Yes, there are. | A. an | B. some | C. any | D. a', correct: 'C. any', theory: 'Trong câu hỏi nghi vấn với số nhiều thường dùng "any".' },
-            { id: 123, type: 'mcq', task: 'UNIT 8 - Task 4: Choose the correct answer', q: '______ there an onion on the table? No, there isn\'t. | A. Does | B. Are | C. Is | D. Can', correct: 'C. Is', theory: '"an onion" là số ít, nên mượn tobe "Is" đưa lên đầu.' },
-            { id: 124, type: 'mcq', task: 'UNIT 8 - Task 4: Choose the correct answer', q: '______ you like some fries? No, thank you. | A. Can | B. Would | C. What | D. Are', correct: 'B. Would', theory: 'Lời mời lịch sự luôn là "Would you like...?"' },
-            { id: 125, type: 'mcq', task: 'UNIT 8 - Task 4: Choose the correct answer', q: 'We eat ice cream with a ______. | A. chopsticks | B. spoon | C. knife', correct: 'B. spoon', theory: 'Ăn kem phải dùng cái thìa (spoon).' },
-            { id: 126, type: 'mcq', task: 'UNIT 8 - Task 4: Choose the correct answer', q: 'We often eat ______. | A. fork | B. knife | C. noodles', correct: 'C. noodles', theory: '"eat" là hành động ăn, nên sau đó phải là món ăn (noodles - mì).' }
+            { ex: U8_T4, q: "______ is a cupcake for me.", t: "mc", opts: ["There", "These", "Those"], ans: "There",
+              ex_c: "Cấu trúc giới thiệu sự tồn tại: There is.", ex_w: "These và Those đi với 'are'. Ở đây dùng 'is' nên ta chọn 'There' (There is = có)." },
+            { ex: U8_T4, q: "There ______ seven apples on the table.", t: "mc", opts: ["have", "are", "is"], ans: "are",
+              ex_c: "7 quả táo là số nhiều -> There are.", ex_w: "Cấu trúc có là 'There is' / 'There are'. Ở đây là 7 quả táo (số nhiều) nên dùng 'are'." },
+            { ex: U8_T4, q: "There is ______ carrot in the kitchen.", t: "mc", opts: ["eight", "a", "an"], ans: "a",
+              ex_c: "'carrot' số ít, bắt đầu bằng phụ âm -> dùng 'a'.", ex_w: "Dùng 'is' nên số lượng phải là 1. Chữ carrot bắt đầu bằng 'c' nên đi với 'a' (không dùng an)." },
+            { ex: U8_T4, q: "Are there ______ tomatoes? Yes, there are.", t: "mc", opts: ["an", "some", "any", "a"], ans: "any",
+              ex_c: "Trong câu hỏi nghi vấn, dùng 'any'.", ex_w: "Câu hỏi bắt đầu bằng Are there luôn luôn đi kèm với từ 'any' trước món đồ." },
+            { ex: U8_T4, q: "______ there an onion on the table? No, there isn't.", t: "mc", opts: ["Does", "Are", "Is", "Can"], ans: "Is",
+              ex_c: "'an onion' số ít -> dùng Is there.", ex_w: "Có chữ 'an' nghĩa là 1 củ hành (số ít). Câu hỏi với số ít sẽ dùng chữ 'Is' đứng đầu." },
+            { ex: U8_T4, q: "______ you like some fries? No, thank you.", t: "mc", opts: ["Can", "Would", "What", "Are"], ans: "Would",
+              ex_c: "Câu mời lịch sự: Would you like...?", ex_w: "Cụm từ cố định để mời mọc ăn uống là 'Would you like...?'" },
+            { ex: U8_T4, q: "We eat ice cream with a ______.", t: "mc", opts: ["chopsticks", "spoon", "knife"], ans: "spoon",
+              ex_c: "Ăn kem bằng muỗng (spoon).", ex_w: "Kem thì chảy, không dùng đũa (chopsticks) hay dao (knife) được. Dùng muỗng (spoon) nhé." },
+            { ex: U8_T4, q: "We often eat ______.", t: "mc", opts: ["fork", "knife", "noodles"], ans: "noodles", // Lỗi thiếu từ của prompt gốc, fix lại logic
+              ex_c: "Sau eat là món ăn.", ex_w: "Sau từ ăn (eat) phải là một món đồ ăn. Fork (nĩa) và knife (dao) không nhai được đâu!" }
         ];
 
-        // --- 2. FORMATTING DATA ---
-        let questions = rawData.map(q => {
-            if (q.type === 'reorder') {
-                // Tách từ theo dấu / 
-                let w = q.words.split('/').map(word => word.trim()).filter(w => w);
-                // Trộn ngẫu nhiên
-                q.shuffledWords = [...w].sort(() => Math.random() - 0.5);
-            }
-            if (q.type === 'mcq') {
-                if (q.q.includes('|')) {
-                    q.options = q.q.split('|').map(o => o.trim());
-                    // Cắt bỏ phần options khỏi câu hỏi chính
-                    q.q = q.q.split('|')[0].trim();
-                }
-            }
-            return q;
+        // Chuẩn hóa dữ liệu
+        const questions = rawData.map((q, index) => {
+            return {
+                id: index,
+                exercise: q.ex,
+                text: q.q,
+                type: q.t,
+                options: q.opts || null,
+                correctAnswer: q.ans,
+                explanationCorrect: q.ex_c,
+                explanationWrong: q.ex_w,
+                userAnswers: [], 
+                isCorrect: false,
+                isFirstTryCorrect: false
+            };
         });
 
-        // --- 3. STATE VARIABLES ---
         let studentName = "";
-        let currentIndex = 0;
-        let stats = { total: questions.length, firstTry: 0, review: 0, done: 0 };
-        let qStatus = new Array(questions.length).fill(0); 
-        let wrongAttempts = new Array(questions.length).fill(0);
-        let finalReportData = [];
+        let currentQIndex = 0;
+        let selectedOption = null;
 
-        // --- 4. CORE FUNCTIONS ---
+        const els = {
+            login: document.getElementById('login-screen'),
+            main: document.getElementById('main-screen'),
+            report: document.getElementById('report-screen'),
+            nameIn: document.getElementById('student-name-input'),
+            errLogin: document.getElementById('login-error'),
+            dName: document.getElementById('display-name'),
+            qSel: document.getElementById('question-select'),
+            progTxt: document.getElementById('progress-text'),
+            progBar: document.getElementById('progress-bar'),
+            exTitle: document.getElementById('exercise-title'),
+            qNum: document.getElementById('q-number'),
+            qText: document.getElementById('question-text'),
+            ansArea: document.getElementById('answer-area'),
+            bCheck: document.getElementById('btn-check'),
+            bNext: document.getElementById('btn-next'),
+            bRep: document.getElementById('btn-report'),
+            pCor: document.getElementById('popup-correct'),
+            eCor: document.getElementById('correct-explanation'),
+            pInc: document.getElementById('popup-incorrect'),
+            eInc: document.getElementById('incorrect-explanation')
+        };
+
         function startApp() {
-            let nameInput = document.getElementById('studentName').value.trim();
-            if (!nameInput) {
-                alert("Em hãy nhập tên để tiếp tục nhé!");
+            const name = els.nameIn.value.trim();
+            if(!name) {
+                els.errLogin.classList.remove('hidden');
+                els.nameIn.classList.add('border-red-500');
                 return;
             }
-            studentName = nameInput;
-            document.getElementById('displayStudentName').innerText = studentName;
+            studentName = name;
+            els.dName.textContent = studentName;
             
-            document.getElementById('loginScreen').classList.add('hidden');
-            document.getElementById('mainScreen').classList.remove('hidden');
-            
-            initDropdown();
-            renderQuestion(currentIndex);
-        }
-
-        function initDropdown() {
-            let nav = document.getElementById('questionNav');
-            nav.innerHTML = '';
-            for (let i = 0; i < questions.length; i++) {
+            // Build Dropdown
+            els.qSel.innerHTML = '';
+            questions.forEach((q, i) => {
                 let opt = document.createElement('option');
                 opt.value = i;
-                opt.text = `Câu ${i + 1}`;
-                nav.appendChild(opt);
-            }
-        }
+                opt.textContent = `Câu ${i + 1}`;
+                els.qSel.appendChild(opt);
+            });
 
-        function updateDropdownUI() {
-            let nav = document.getElementById('questionNav');
-            for (let i = 0; i < questions.length; i++) {
-                let text = `Câu ${i + 1}`;
-                if (qStatus[i] > 0) text += ' ✅';
-                nav.options[i].text = text;
-            }
-            nav.value = currentIndex;
-        }
-
-        function jumpToQuestion() {
-            currentIndex = parseInt(document.getElementById('questionNav').value);
-            renderQuestion(currentIndex);
+            els.login.classList.add('hidden');
+            els.main.classList.remove('hidden');
+            renderQuestion(0);
         }
 
         function renderQuestion(index) {
-            let q = questions[index];
-            updateDropdownUI();
+            currentQIndex = index;
+            const q = questions[index];
+            selectedOption = null;
             
-            document.getElementById('taskTitle').innerText = q.task;
+            els.qSel.value = index;
+            els.exTitle.innerText = q.exercise;
+            els.qNum.innerText = index + 1;
+            els.qText.innerText = q.text;
             
-            let readSec = document.getElementById('readingSection');
-            if (q.reading) {
-                readSec.innerHTML = q.reading;
-                readSec.classList.remove('hidden');
-            } else {
-                readSec.classList.add('hidden');
-            }
+            els.bCheck.classList.remove('hidden');
+            els.bNext.classList.add('hidden');
+            els.bCheck.disabled = q.type === 'mc'; 
+            els.ansArea.innerHTML = '';
 
-            document.getElementById('questionText').innerText = q.q;
-            
-            let area = document.getElementById('inputArea');
-            area.innerHTML = '';
-
-            let btnCheck = document.getElementById('checkBtn');
-            let btnNext = document.getElementById('nextBtn');
-            let btnFinish = document.getElementById('finishBtn');
-
-            btnCheck.classList.remove('hidden');
-            btnNext.classList.add('hidden');
-            btnFinish.classList.add('hidden');
-
-            if (qStatus[index] > 0) {
-                btnCheck.classList.add('hidden');
-                checkCompletion() ? btnFinish.classList.remove('hidden') : btnNext.classList.remove('hidden');
+            if(q.type === 'mc') {
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
                 
-                area.innerHTML = `<div class="bg-green-100 p-4 rounded-xl border-2 border-green-400 text-green-700 font-bold text-xl text-center">
-                    🎉 Em đã làm đúng câu này! <br> Đáp án: ${q.correct}
-                </div>`;
-                return;
-            }
-
-            if (q.type === 'mcq' || q.type === 'fill') {
-                let gridCls = q.options.length > 2 ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1';
-                let html = `<div class="grid ${gridCls} gap-4">`;
-                q.options.forEach((opt, idx) => {
-                    html += `<button onclick="selectMCQ(this, '${opt.replace(/'/g, "\\'")}')" class="btn-option text-left p-4 rounded-xl text-lg font-bold text-gray-700 w-full">${opt}</button>`;
+                q.options.forEach((opt) => {
+                    const card = document.createElement('div');
+                    card.className = `option-card border-4 border-gray-200 rounded-2xl p-4 md:p-6 text-xl md:text-2xl font-bold text-gray-700 cursor-pointer text-center bg-gray-50 flex items-center justify-center min-h-[80px]`;
+                    
+                    if(q.isCorrect) {
+                        card.classList.add('pointer-events-none');
+                        if(opt === q.correctAnswer) {
+                            card.classList.add('border-green-500', 'bg-green-50', 'text-green-700');
+                            card.innerHTML = `<i class="fas fa-check-circle text-green-500 mr-2"></i> ${opt}`;
+                        } else {
+                            card.innerHTML = opt;
+                            card.classList.add('opacity-40');
+                        }
+                    } else {
+                        card.innerHTML = opt;
+                        card.onclick = () => selectOption(card, opt);
+                    }
+                    grid.appendChild(card);
                 });
-                html += `</div>`;
-                area.innerHTML = html;
-                area.dataset.answer = '';
-            } 
-            else if (q.type === 'reorder') {
-                area.innerHTML = `
-                    <div id="answerBox" class="min-h-[80px] p-4 border-4 border-dashed border-blue-300 rounded-2xl bg-blue-50 flex flex-wrap gap-2 items-center mb-6" onclick="returnWord(event)"></div>
-                    <div id="wordBank" class="flex flex-wrap gap-2 p-4 bg-gray-100 rounded-2xl border-2 border-gray-200"></div>
-                `;
-                let bank = document.getElementById('wordBank');
-                q.shuffledWords.forEach(w => {
-                    let span = document.createElement('span');
-                    span.className = 'word-pill bg-white px-4 py-2 rounded-lg border-2 border-gray-300 text-xl font-bold shadow-sm';
-                    span.innerText = w;
-                    span.onclick = () => moveWord(span);
-                    bank.appendChild(span);
-                });
+                els.ansArea.appendChild(grid);
+                
+                if(q.isCorrect) showNextState();
+
+            } else if (q.type === 'fill') {
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.id = 'fill-input';
+                input.placeholder = 'Gõ đáp án của con...';
+                input.className = 'fill-input';
+                
+                if(q.isCorrect) {
+                    input.value = Array.isArray(q.correctAnswer) ? q.correctAnswer[0] : q.correctAnswer;
+                    input.disabled = true;
+                    input.classList.add('border-green-500', 'bg-green-50', 'text-green-700');
+                    showNextState();
+                } else {
+                    input.addEventListener('keyup', (e) => {
+                        els.bCheck.disabled = input.value.trim().length === 0;
+                        if(e.key === 'Enter') checkAnswer();
+                    });
+                }
+                els.ansArea.appendChild(input);
+                if(!q.isCorrect) setTimeout(() => input.focus(), 100);
             }
-            else if (q.type === 'input') {
-                // Tùy chỉnh placeholder cho dạng nhập chữ số Toán học
-                let placeholderText = q.task.includes("Math") ? "Gõ chữ số bằng Tiếng Anh (vd: one, ten)..." : "Gõ lại câu đúng hoàn chỉnh vào đây...";
-                area.innerHTML = `<input type="text" id="textInputBox" placeholder="${placeholderText}" class="w-full text-xl p-4 border-4 border-blue-200 rounded-2xl focus:outline-none focus:border-blue-400 font-bold text-gray-700">`;
-            }
+            updateProgress();
         }
 
-        function selectMCQ(btn, value) {
-            let btns = document.querySelectorAll('.btn-option');
-            btns.forEach(b => b.classList.remove('selected'));
-            btn.classList.add('selected');
-            document.getElementById('inputArea').dataset.answer = value;
-        }
-
-        function moveWord(el) {
-            document.getElementById('answerBox').appendChild(el);
-        }
-
-        function returnWord(e) {
-            if(e.target.classList.contains('word-pill')){
-                document.getElementById('wordBank').appendChild(e.target);
+        function showNextState() {
+            els.bCheck.classList.add('hidden');
+            els.bNext.classList.remove('hidden');
+            if(questions.every(q => q.isCorrect)) {
+                els.bNext.classList.add('hidden');
+                els.bRep.classList.remove('hidden');
             }
         }
 
-        // --- 5. LOGIC KIỂM TRA ---
-        function cleanString(str) {
-            return str.toLowerCase().replace(/[.,?]/g, '').replace(/\s+/g, ' ').trim();
+        function selectOption(cardEl, optValue) {
+            document.querySelectorAll('.option-card').forEach(el => el.classList.remove('selected'));
+            cardEl.classList.add('selected');
+            selectedOption = optValue;
+            els.bCheck.disabled = false;
+        }
+
+        function normalizeText(text) {
+            return text.toLowerCase()
+                       .replace(/[.,?\/#!$%\^&\*;:{}=\-_`~()]/g,"") // Xoá dấu câu
+                       .replace(/\s{2,}/g," ") // Xoá khoảng trắng thừa
+                       .trim();
         }
 
         function checkAnswer() {
-            let q = questions[currentIndex];
-            let userAnswer = '';
-
-            if (q.type === 'mcq' || q.type === 'fill') {
-                userAnswer = document.getElementById('inputArea').dataset.answer;
-                if (!userAnswer) return showCustomAlert('Chưa chọn đáp án!', 'Em hãy chọn 1 đáp án trước khi bấm Kiểm tra nhé.', 'error');
-            } 
-            else if (q.type === 'reorder') {
-                let words = Array.from(document.getElementById('answerBox').children).map(el => el.innerText);
-                if (words.length === 0) return showCustomAlert('Khoan đã!', 'Em chưa ghép từ nào cả.', 'error');
-                userAnswer = words.join(' ');
-            }
-            else if (q.type === 'input') {
-                userAnswer = document.getElementById('textInputBox').value.trim();
-                if (!userAnswer) return showCustomAlert('Trống rồi!', 'Em hãy gõ câu trả lời vào ô nhé.', 'error');
-            }
-
+            const q = questions[currentQIndex];
+            let uAns = "";
             let isCorrect = false;
-            
-            if(q.type === 'reorder' || q.type === 'input') {
-                 // Dọn dẹp khoảng trắng, dấu câu để so khớp tốt nhất
-                 isCorrect = cleanString(userAnswer) === cleanString(q.correct);
+
+            if(q.type === 'mc') {
+                if(!selectedOption) return;
+                uAns = selectedOption;
+                isCorrect = (uAns === q.correctAnswer);
             } else {
-                 isCorrect = userAnswer === q.correct;
-            }
-
-            if (isCorrect) {
-                handleCorrect();
-            } else {
-                handleWrong(userAnswer);
-            }
-        }
-
-        function handleCorrect() {
-            let q = questions[currentIndex];
-            
-            if (wrongAttempts[currentIndex] === 0) {
-                qStatus[currentIndex] = 1;
-                stats.firstTry++;
-            } else {
-                qStatus[currentIndex] = 2;
-            }
-            stats.done = qStatus.filter(s => s > 0).length;
-            updateStatsUI();
-
-            showCustomAlert('CHÍNH XÁC! 🎉', 'Giỏi quá! Em đã làm đúng câu này rồi.', 'success', q.theory);
-
-            document.getElementById('checkBtn').classList.add('hidden');
-            if (checkCompletion()) {
-                document.getElementById('finishBtn').classList.remove('hidden');
-            } else {
-                document.getElementById('nextBtn').classList.remove('hidden');
-            }
-        }
-
-        function handleWrong(userAnswer) {
-            let q = questions[currentIndex];
-            wrongAttempts[currentIndex]++;
-            
-            if (wrongAttempts[currentIndex] === 1) {
-                stats.review++; 
-                finalReportData.push({
-                    qIndex: currentIndex,
-                    questionText: q.task + " - " + q.q,
-                    wrong: userAnswer,
-                    correct: q.correct
-                });
-            }
-            updateStatsUI();
-            showCustomAlert('CỐ LÊN! SAI MỘT CHÚT RỒI 💡', 'Em hãy đọc kỹ gợi ý phía dưới và thử lại nhé!', 'error', q.theory);
-        }
-
-        function goToNextUnanswered() {
-            closeModal();
-            for (let i = currentIndex + 1; i < questions.length; i++) {
-                if (qStatus[i] === 0) {
-                    currentIndex = i;
-                    renderQuestion(currentIndex);
-                    return;
+                const input = document.getElementById('fill-input');
+                uAns = input.value.trim();
+                if(!uAns) { input.classList.add('shake-animation'); setTimeout(()=> input.classList.remove('shake-animation'), 600); return; }
+                
+                let normUser = normalizeText(uAns);
+                if (Array.isArray(q.correctAnswer)) {
+                    isCorrect = q.correctAnswer.some(ans => normalizeText(ans) === normUser);
+                } else {
+                    isCorrect = normalizeText(q.correctAnswer) === normUser;
                 }
             }
-            for (let i = 0; i < currentIndex; i++) {
-                if (qStatus[i] === 0) {
-                    currentIndex = i;
-                    renderQuestion(currentIndex);
-                    return;
-                }
+
+            q.userAnswers.push(uAns);
+
+            if(isCorrect) {
+                if(q.userAnswers.length === 1) q.isFirstTryCorrect = true;
+                q.isCorrect = true;
+                els.eCor.innerText = q.explanationCorrect;
+                els.pCor.classList.remove('hidden');
+                updateProgress();
+            } else {
+                els.eInc.innerText = q.explanationWrong;
+                els.pInc.classList.remove('hidden');
             }
         }
 
-        function checkCompletion() {
-            return stats.done === stats.total;
+        function closeCorrectPopupAndNext() {
+            els.pCor.classList.add('hidden');
+            nextQuestion();
         }
 
-        function updateStatsUI() {
-            document.getElementById('progressText').innerText = `${stats.done}/${stats.total}`;
-            document.getElementById('firstTryCount').innerText = stats.firstTry;
-            document.getElementById('reviewCount').innerText = stats.review;
-            
-            let percent = (stats.done / stats.total) * 100;
-            document.getElementById('progressBar').style.width = percent + '%';
+        function closeIncorrectPopup() {
+            els.pInc.classList.add('hidden');
+            if(questions[currentQIndex].type === 'fill') {
+                let inp = document.getElementById('fill-input');
+                inp.value = ''; inp.focus();
+            } else {
+                document.querySelectorAll('.option-card').forEach(el => el.classList.remove('selected'));
+                selectedOption = null; els.bCheck.disabled = true;
+            }
         }
 
-        // --- 6. BÁO CÁO & POPUP ---
+        function nextQuestion() {
+            let nextIndex = questions.findIndex((q, i) => i > currentQIndex && !q.isCorrect);
+            if(nextIndex === -1) nextIndex = questions.findIndex((q) => !q.isCorrect);
+            if(nextIndex !== -1) renderQuestion(nextIndex);
+            else renderQuestion(currentQIndex); 
+        }
+
+        function jumpToQuestion(indexStr) { renderQuestion(parseInt(indexStr)); }
+
+        function updateProgress() {
+            let cCount = questions.filter(q => q.isCorrect).length;
+            let total = questions.length;
+            els.progTxt.innerText = `${cCount}/${total}`;
+            els.progBar.style.width = `${(cCount / total) * 100}%`;
+
+            let opts = els.qSel.options;
+            for(let i = 0; i < total; i++) {
+                opts[i].text = (questions[i].isCorrect ? `✅ ` : ``) + `Câu ${i+1}`;
+            }
+            if(cCount === total) showNextState();
+        }
+
         function showReport() {
-            document.getElementById('mainScreen').classList.add('hidden');
-            document.getElementById('reportScreen').classList.remove('hidden');
-            document.getElementById('reportScreen').classList.add('flex');
+            els.main.classList.add('hidden');
+            els.report.classList.remove('hidden');
+            window.scrollTo(0, 0);
+            
+            document.getElementById('report-name').innerText = studentName;
+            document.getElementById('stat-total').innerText = questions.length;
+            document.getElementById('stat-first-try').innerText = questions.filter(q => q.isFirstTryCorrect).length;
+            document.getElementById('stat-review').innerText = questions.filter(q => q.userAnswers.length > 1).length;
 
-            document.getElementById('reportName').innerText = studentName;
-            document.getElementById('repTotal').innerText = stats.total;
-            document.getElementById('repFirstTry').innerText = stats.firstTry;
-            document.getElementById('repReview').innerText = stats.review;
-
-            let tbody = document.getElementById('reportTableBody');
+            const tbody = document.getElementById('report-table-body');
             tbody.innerHTML = '';
-            
-            if (finalReportData.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="3" class="p-6 text-center text-green-600 font-bold text-xl">Xuất sắc! Em không sai câu nào cả. 🌟</td></tr>`;
-            } else {
-                finalReportData.forEach(item => {
-                    tbody.innerHTML += `
-                        <tr class="border-b">
-                            <td class="p-3 bg-gray-50">${item.questionText}</td>
-                            <td class="p-3 text-red-600 font-bold bg-red-50">${item.wrong}</td>
-                            <td class="p-3 text-green-600 font-bold bg-green-50">${item.correct}</td>
-                        </tr>
+            let hasErrors = false;
+
+            questions.forEach((q, i) => {
+                let corrects = Array.isArray(q.correctAnswer) ? q.correctAnswer : [q.correctAnswer];
+                let wrongPicks = [...new Set(q.userAnswers.filter(a => {
+                     return !corrects.some(c => normalizeText(c) === normalizeText(a));
+                }))];
+
+                if(wrongPicks.length > 0) {
+                    hasErrors = true;
+                    let tr = document.createElement('tr');
+                    tr.className = "border-b hover:bg-gray-50";
+                    tr.innerHTML = `
+                        <td class="p-3 md:p-4 text-center font-bold text-gray-500">${i+1}</td>
+                        <td class="p-3 md:p-4 font-medium text-base">${q.text}</td>
+                        <td class="p-3 md:p-4 text-red-600 font-bold bg-red-50/50">${wrongPicks.join('<br>')}</td>
+                        <td class="p-3 md:p-4 text-green-600 font-bold bg-green-50/50">${corrects[0]}</td>
                     `;
-                });
+                    tbody.appendChild(tr);
+                }
+            });
+
+            if(!hasErrors) {
+                document.querySelector('table').parentElement.classList.add('hidden');
+                document.getElementById('no-errors-msg').classList.remove('hidden');
             }
         }
-
-        function showCustomAlert(title, message, type, theory = '') {
-            const modal = document.getElementById('customModal');
-            const box = document.getElementById('modalBox');
-            const icon = document.getElementById('modalIcon');
-            const mTitle = document.getElementById('modalTitle');
-            const mMsg = document.getElementById('modalMessage');
-            const mTheory = document.getElementById('modalTheory');
-            const mBtn = document.getElementById('modalBtn');
-
-            modal.classList.remove('hidden');
-            setTimeout(() => {
-                modal.classList.remove('opacity-0');
-                box.classList.remove('scale-95');
-            }, 10);
-
-            mTitle.innerText = title;
-            mMsg.innerText = message;
-            
-            if (theory) {
-                mTheory.innerText = "📚 Lý thuyết / Hướng dẫn: " + theory;
-                mTheory.classList.remove('hidden');
-            } else {
-                mTheory.classList.add('hidden');
-            }
-
-            if (type === 'success') {
-                icon.innerText = '✅';
-                mTitle.className = 'text-3xl font-black mb-4 text-green-600';
-                mBtn.className = 'w-full text-white text-xl font-black py-4 rounded-xl shadow-md transition-all bg-green-500 hover:bg-green-600';
-                mBtn.innerText = checkCompletion() ? 'XEM BÁO CÁO' : 'CÂU TIẾP THEO';
-                mBtn.onclick = () => { closeModal(); checkCompletion() ? showReport() : goToNextUnanswered(); };
-            } else {
-                icon.innerText = '❌';
-                mTitle.className = 'text-3xl font-black mb-4 text-red-600';
-                mBtn.className = 'w-full text-white text-xl font-black py-4 rounded-xl shadow-md transition-all bg-red-500 hover:bg-red-600';
-                mBtn.innerText = 'THỬ LẠI NGAY';
-                mBtn.onclick = closeModal;
-            }
-        }
-
-        function closeModal() {
-            const modal = document.getElementById('customModal');
-            const box = document.getElementById('modalBox');
-            modal.classList.add('opacity-0');
-            box.classList.add('scale-95');
-            setTimeout(() => {
-                modal.classList.add('hidden');
-            }, 300);
-        }
-
     </script>
 </body>
 </html>
